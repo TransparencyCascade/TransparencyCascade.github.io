@@ -15,7 +15,6 @@ Every case the book cites, grouped by court, with a link to its docket or a fili
 - **United States v. California (application for injunction pending appeal)**, No. 26A624 (denied Nov 2, 2026). https://www.supremecourt.gov/docket/docketfiles/html/public/26A624.html (Ch. 35)
 - **Noem v. Vasquez Perdomo (stay of the Frimpong order)**, No. 25A169 (stay granted Sept 8, 2025). https://www.supremecourt.gov/docket/docketfiles/html/public/25A169.html (Ch. 2)
 - **United States Postal Service v. California (application for stay)**, No. 26A305 (denied Sept 14, 2026). https://www.supremecourt.gov/opinions/25pdf/26a305_4g15.pdf (Ch. 35)
-- **Burwell v. Hobby Lobby Stores**, 573 U.S. 682 (2014). (Ch. 23)
 - **DHS v. League of Women Voters (stay of the Sooknanan SAVE order)**, No. 26A308 (stay granted Sept 25, 2026). https://www.supremecourt.gov/docket/docketfiles/html/public/26A308.html (Ch. 35)
 
 ## U.S. Court of Appeals, Ninth Circuit {#u-s-court-of-appeals-ninth-circuit}
@@ -60,6 +59,8 @@ Every case the book cites, grouped by court, with a link to its docket or a fili
 - **State of Minnesota v. DOJ (Ellison, Moriarty, Evans; Sullivan)**, 1:26-cv-01007. RECAP: https://storage.courtlistener.com/recap/gov.uscourts.dcd.290713/gov.uscourts.dcd.290713.25.0.pdf (Ch. 30; Conclusion) Dkt. 23-1, 25, 30, 33.
 - **Gibson Brown v. Mullin**, 1:26-cv-01131. RECAP: https://storage.courtlistener.com/recap/gov.uscourts.dcd.291085/gov.uscourts.dcd.291085.1.0.pdf (Ch. 25) Lyons home-entry memo at ECF 1-1.
 - **League of Women Voters v. DHS (the SAVE rebuild; Sooknanan)**, 25-cv-3501. (Ch. 35) Set aside June 22, 2026; stayed by the Supreme Court Sept 25; see the Supreme Court section.
+- **League of Women Voters v. DHS (voter-list disclosure; Chutkan)**, 1:26-cv-03602. RECAP: https://storage.courtlistener.com/recap/gov.uscourts.dcd.297656/gov.uscourts.dcd.297656.30.0_1.pdf (Ch. 35) ECF 30, Nov 2 (preliminary injunction against further disclosure of the lists); Doc. 31, memorandum opinion.
+- **CHIRLA v. DHS (Boasberg)**, 1:26-cv-03072. RECAP: https://storage.courtlistener.com/recap/gov.uscourts.dcd.296136/gov.uscourts.dcd.296136.47.0.pdf (Ch. 35) ECF 47, Nov 2 (granted in part: no demands to California election officials to set ballots aside).
 - **Common Cause v. DOJ (Sooknanan)**, 1:26-cv-01352. RECAP: https://storage.courtlistener.com/recap/gov.uscourts.dcd.291580/gov.uscourts.dcd.291580.51.0.pdf (Ch. 35) ECF 51, Oct 9.
 - **Democracy Forward Foundation v. DHS (FOIA)**, 1:26-cv-02624. RECAP: https://www.courtlistener.com/docket/73674576/democracy-forward-foundation-v-us-department-of-homeland-security/ (Chs. 33, 34) ICE FOIA 2026-ICLI-00100.
 - **LULAC v. DHS (AliKhan)**, 1:26-cv-03157-LLA. RECAP: https://www.courtlistener.com/docket/74770115/league-of-united-latin-american-citizens-v-us-department-of-homeland-security/ (Chs. 34, 35) Consolidated with NAACP 26-cv-3263 and DSCC 26-cv-3330.
@@ -131,5 +132,5 @@ Every case the book cites, grouped by court, with a link to its docket or a fili
 
 ## Hennepin County District Court (state; not on RECAP) {#hennepin-county-district-court-state-not-on-recap}
 
-- **Minnesota v. Chauvin**, 27-CR-20-12646. Not on RECAP. (Ch. 30)
+- **Minnesota v. Chauvin**, 27-CR-20-12646. Not on RECAP. (Chs. 8, 30)
 - **Charges against James O’Keefe**, 27-CR-26-28438, and **Cam Higby**, 27-CR-26-28437 (unlawful voting and identity theft over the Aug 11 primary; charged Oct 28; both presumed innocent). Not on RECAP. (Ch. 35)
