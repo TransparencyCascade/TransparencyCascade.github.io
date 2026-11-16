@@ -35,6 +35,8 @@ Every case the book cites, grouped by court, with a link to its docket or a fili
 ## U.S. District Court, D. Minnesota {#u-s-district-court-d-minnesota}
 
 - **United States v. Levy Armstrong et al. (Cities Church)**, 0:26-cr-00025. RECAP: https://www.courtlistener.com/docket/72212459/united-states-v-levy-armstrong/ (Chs. 12, 32, 33; Conclusion)
+- **U.H.A. v. Bondi (now U.H.A. v. Blanche; Tunheim; Operation PARRIS)**, 0:26-cv-00417. RECAP: https://www.courtlistener.com/docket/72157874/uha-v-blanche/ (Ch. 18) Doc. 41 TRO Jan 28; Doc. 133 PI Feb 27; dismissed by stipulation, PI vacated Apr 2026.
+- **United States v. City of St. Paul (Frank)**, 0:26-cv-04498. RECAP: https://www.courtlistener.com/docket/74968074/united-states-v-city-of-st-paul/ (Ch. 30) Filed Oct 15, 2026; no ruling as of [TK: fact-check date].
 - **United States v. Sant et al. (15 defendants)**, 0:26-cr-00115. RECAP: https://www.courtlistener.com/docket/73489661/united-states-v-sant/ (Chs. 19, 33; Conclusion) Doc. 1 original indictment, Doc. 308 superseding.
 - **TAHR v. DHS (Whipple access to counsel; Brasel)**, 0:26-cv-749. RECAP: https://storage.courtlistener.com/recap/gov.uscourts.mnd.230969/gov.uscourts.mnd.230969.1.0.pdf (Chs. 18, 22) TRO ECF 95, PI ECF 178, ECF 225.
 - **Pablo F. v. Blanche (Bryan)**, 26-cv-3889. RECAP: https://storage.courtlistener.com/recap/gov.uscourts.mnd.235982/gov.uscourts.mnd.235982.28.0.pdf (Ch. 27) Sept 24 order.
@@ -116,6 +118,7 @@ Every case the book cites, grouped by court, with a link to its docket or a fili
 ## U.S. District Court, D. Massachusetts {#u-s-district-court-d-massachusetts}
 
 - **State of California v. USPS (Talwani; Minnesota is a plaintiff)**, 1:26-cv-13917-IT. Minnesota AG release: https://www.ag.state.mn.us/Office/Communications/2026/09/14_USPS.asp (Ch. 35) Complaint Dkt. 1 (Aug 26); TRO Dkt. 31 (Aug 27); preliminary injunction Dkt. 156 (Sept 4).
+- **Jean A. v. Noem (Stearns)**, 3:26-cv-30031-RGS. RECAP: https://www.courtlistener.com/docket/72343601/a-v-noem/ (Ch. 18) Doc. 51 stay Mar 23, 2026; hearing set Dec 1.
 - **New England Synod v. DHS**, 4:25-cv-40102-FDS. RECAP: https://www.courtlistener.com/docket/70939776/new-england-synod-evangelical-lutheran-church-in-america-v-department-of/ (Ch. 33) ECF 117, 119, 125, 137-2.
 
 ## U.S. District Court, D. Maine {#u-s-district-court-d-maine}
