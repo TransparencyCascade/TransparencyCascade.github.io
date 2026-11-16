@@ -377,6 +377,8 @@ See also, Capture Cascade timeline: [Dec 4, 2025](https://capturecascade.org/eve
 
 *activated the State Emergency Operations Center*: Office of Gov. Walz, press release Jan 7, 2026: State Emergency Operations Center activated, Guard on standby, State Patrol sent; “At this time, the Minnesota Bureau of Criminal Apprehension (BCA) is jointly investigating the incident along with the Federal Bureau of Investigation (FBI).” <https://mn.gov/governor/newsroom/press-releases/?id=1055-718904>
 
+*thousands filled Portland Avenue near 34th Street*: Minnesota Reformer, Jan 7, 2026: “Thousands of people on Wednesday evening filled Portland Avenue near 34th Street”; “Candles, flowers and whistles filled the patch of snow where Good’s car crashed”; a volunteer handed out fliers for Defend 612, an ICE watch group. <https://minnesotareformer.com/2026/01/07/vigil-for-renee-nicole-good-becomes-a-call-to-action-against-ice/>
+
 *reversed course*: PBS NewsHour, “What we know so far about the ICE shooting in Minneapolis”: BCA statement Thursday Jan 8 that the FBI said the U.S. Attorney’s Office had “reversed course”; Supt. Drew Evans: BCA would “no longer have access to the case materials, scene evidence or investigative interviews”; thousands at a vigil Wednesday night. <https://www.pbs.org/newshour/nation/what-we-know-so-far-about-the-ice-shooting-in-minneapolis>
 
 *Executive Order 26-01*: Office of Gov. Walz, press release Jan 8, 2026: “Executive Order 26-01 authorizes the Adjutant General to place National Guard personnel, equipment, and facilities on state active duty to coordinate and support public safety and security services in Minnesota.” <https://mn.gov/governor/newsroom/press-releases/?id=1055-719092>
@@ -388,6 +390,10 @@ See also, Capture Cascade timeline: [Dec 4, 2025](https://capturecascade.org/eve
 *They’re crooked officials*: Minnesota Attorney General, release Jan 12, 2026 (as above): Trump on Jan 9 as quoted in the complaint (“crooked officials... I won Minnesota all three times... That’s a crooked state.”). <https://www.ag.state.mn.us/Office/Communications/2026/01/12_ICE.asp>
 
 *its officers had worked more than 3,000 hours*: Minnesota Attorney General, release Jan 12, 2026 (as above): MPD began tracking overtime Jan 7, more than 3,000 hours by Jan 9, estimated overtime cost Jan 8-11 more than $2 million. <https://www.ag.state.mn.us/Office/Communications/2026/01/12_ICE.asp>
+
+*counted 35 school sanctuary teams*: Star Tribune, Jan 9, 2026, “Parents stand watch for ICE outside Minnesota schools”: Minneapolis Families for Public Schools “now has 35 school sanctuary teams”; watches “for months”; Natasha Dockter, Minneapolis Federation of Educators: “get a whistle, wear it at all times and get plugged into the rapid-response network in your neighborhood.” <https://www.startribune.com/parents-stand-watch-for-ice-outside-minnesota-schools/601560628>
+
+*thousands marched from Powderhorn Park*: Minnesota Reformer, Jan 10, 2026: marchers began at Powderhorn Park and passed the site where Good was killed; “part of over a 1,000 planned demonstrations against ICE across the nation this weekend.” MPR News, Jan 10: “volunteers spread grit over the slippery sidewalks surrounding the park while others handed out hot tea or water.” <https://minnesotareformer.com/2026/01/10/thousands-march-in-minneapolis-to-protest-ice-after-shooting/>
 
 *Omar and two other Minnesota members of Congress*: CBS News, Jan 10, 2026, “3 congressional lawmakers say they were denied access to ICE facility in Minneapolis”: Omar, “Shortly after we were let in, two officials came in and said that they received a message that we were no longer allowed to be in the building, and that they were rescinding the invitation to come in and declining any further access from the building”; DHS (McLaughlin) to CBS News Minnesota: court orders and policies “mandate that members of Congress must notify ICE at least seven days in advance of Congressional visits.” <https://www.cbsnews.com/news/omar-craig-morrison-denied-access-ice-facility-minneapolis>
 
@@ -655,6 +661,8 @@ See also, Capture Cascade timeline: [Jan 8, 2026](https://capturecascade.org/eve
 
 *ICE’s report says his family was in the congregation and told him what was happening*: Same HSI report: “his family was in the congregation” is the report’s account (“church service they were currently attending”); the report does not say where he was. <https://www.courtlistener.com/docket/72212459/575/6/united-states-v-levy-armstrong/>
 
+*in the observers’ suit*: Tincher v. Noem, D. Minn. 0:25-cv-04669, complaint (Doc. 1, filed Dec 17, 2025): class action by Minnesota protesters and observers; defendants include “DAVID EASTERWOOD, Acting Field Office Director, ERO, ICE Saint Paul Field Office, in his official capacity.” RNS, Jan 20, 2026: Easterwood “has denied the allegations.” <https://storage.courtlistener.com/recap/gov.uscourts.mnd.229758/gov.uscourts.mnd.229758.1.0_5.pdf>
+
 *occupying force*: Mayor Jacob Frey, “occupying force,” CBS Face the Nation, Jan 18, 2026 (event; CBS transcript: “notwithstanding this occupying force that has quite literally invaded our city”) <https://www.cbsnews.com/news/jacob-frey-face-the-nation-transcript-01-18-2026/>
 
 *1,500 active-duty soldiers in Alaska*: NPR, Jan 18, 2026: up to 1,500 active-duty troops in Alaska on standby for possible deployment to Minnesota, per a U.S. official; stood down by Feb 3 (ABC) <https://www.npr.org/2026/01/18/nx-s1-5681372/u-s-military-troops-on-standby-for-possible-deployment-to-minnesota>
@@ -850,6 +858,8 @@ See also, Capture Cascade timeline: [Jan 25, 2026](https://capturecascade.org/ev
 *forty thousand people marched behind that body of Henry Ness*: Meridel Le Sueur, “I Was Marching” / “Murder in Minneapolis,” New Masses, Aug 7, 1934. Eyewitness: “To the amazement of the Minneapolis Journal, the Citizens Alliance, the banks, etc., forty thousand people marched behind that body of Henry Ness, father of four children.” The Auxiliary “marched a block solid, four abreast, with their little children, in the broiling heat”. <https://www.marxists.org/subject/women/authors/lesueur/minneapolis.html>
 
 *began on June 25 and went daily when the second strike began*: Minnesota Digital Library / Minitex primary source set, The Organizer: “published from June 25 through October 17, 1934”; it “became a daily once the strike began in July of 1934.” <https://mndigital.org/node/26>
+
+*Its masthead listed Farrell Dobbs as editor*: International Socialist Review, issue 85 (Joe Allen), quoting Alan Wald recalling Farrell Dobbs: “Strike leader Farrell Dobbs...was listed as editor on the paper’s masthead, but it was initially Max Shachtman, and later Solow, who actually put the paper out and wrote most of the articles that appeared in it.” <https://isreview.org/issue/85/it-cant-happen-here/>
 
 *the women who ran the union’s kitchen and hospital*: University of Minnesota, Minneapolis 1934, “The Women’s Auxiliary”: “Marvel Dobbs, married to Farrel Dobbs, and Clara Dunne, married to Grant Dunne, co-organized the Aux.” The same page gives Clara Dunne (Mrs. Grant Dunne) as president and Marvel Dobbs (Mrs. Farrell Dobbs) as secretary. The Auxiliary’s kitchen and hospital work is told in The Garage. <https://minneapolis1934.umn.edu/people-mpls-strikes/auxiliary>
 
