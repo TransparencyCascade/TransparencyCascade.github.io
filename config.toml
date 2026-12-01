@@ -29,10 +29,6 @@ title = "Transparency Cascade Press"
     url = "/resources/"
     weight = 3
   [[menu.main]]
-    name = "Books"
-    url = "/books/"
-    weight = 4
-  [[menu.main]]
     name = "Open Source"
     url = "/open-source/"
     weight = 5
