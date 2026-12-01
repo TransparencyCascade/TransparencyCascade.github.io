@@ -1,0 +1,23 @@
+{{- /* Render one normalised feed as a list, or a plain line when it is empty.
+  Input (dict): feed (from feeds/fetch.html), limit, summary (bool),
+  label (link text for the fallback), class (extra class),
+  empty (text shown when the feed was read but nothing in it passed the
+  filters; the link to feed.home follows it). */ -}}
+{{- $feed := .feed -}}
+{{- $limit := .limit | default 3 -}}
+{{- $label := .label | default $feed.source -}}
+{{- if and $feed $feed.ok -}}
+<ol class="feed {{ .class }}">
+  {{- range first $limit $feed.items }}
+  <li class="feed-item">
+    {{- with .date }}<time class="feed-date" datetime="{{ .Format "2006-01-02" }}">{{ .Format "Jan 2, 2006" }}</time>{{ end }}
+    <a class="feed-title" href="{{ .url }}">{{ .title }}</a>
+    {{- if and $.summary .summary }}<p class="feed-summary">{{ .summary }}</p>{{ end }}
+  </li>
+  {{- end }}
+</ol>
+{{- else if and $feed $feed.fetched .empty -}}
+<p class="feed-fallback">{{ .empty }} <a href="{{ $feed.home }}">{{ $label }}</a></p>
+{{- else -}}
+<p class="feed-fallback">The latest items could not be loaded when this page was built. See them at <a href="{{ $feed.home }}">{{ $label }}</a>.</p>
+{{- end -}}

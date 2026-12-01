@@ -1,0 +1,165 @@
+{{- /*
+  Fetch one remote feed at build time and normalise it.
+
+  Input (dict):
+    url     feed URL
+    format  "rss" | "atom" | "json-top" (The RAMM archive API)
+    kind    "reporting" | "data" | "software"
+    source  display name of the source, e.g. "The RAMM"
+    home    the source's own page, used for the fallback link
+    limit   maximum items returned (default 10)
+    sort    true to sort newest first (default true; json-top keeps its ranking)
+    key     project key in data/milestones.yaml for hand-written release
+            summaries (atom only), e.g. "pyrite"
+
+  Returns (dict): ok (bool), fetched (bool: read, even if nothing passed the
+  filters), items (slice of dicts with title, url, date,
+  unix, summary, tag, kind, source), source, home.
+
+  Never breaks the build: every remote call and parse is wrapped in try, and a
+  failure returns ok=false so callers render a plain link instead. Feed text is
+  returned as plain strings (tags stripped, entities decoded) so the template's
+  auto-escaping applies on output; nothing here is marked safe.
+*/ -}}
+{{- $cfg := . -}}
+{{- $limit := $cfg.limit | default 10 -}}
+{{- $items := slice -}}
+{{- $ok := false -}}
+{{- $data := false -}}
+
+{{- $opts := dict "headers" (dict "User-Agent" "transparencycascade.org-site-build") -}}
+{{- with try (resources.GetRemote $cfg.url $opts) -}}
+  {{- with .Err -}}
+    {{- warnf "feed %s unavailable: %s" $cfg.url . -}}
+  {{- else with .Value -}}
+    {{- if eq $cfg.format "json-top" -}}
+      {{- with try (transform.Unmarshal .) -}}
+        {{- with .Err }}{{ warnf "feed %s: %s" $cfg.url . }}{{ else }}{{ $data = .Value }}{{ end -}}
+      {{- end -}}
+    {{- else -}}
+      {{- /* Two repairs that are always safe: an XML declaration published
+             escaped, and content:encoded bodies (never used here, and the
+             largest, least well-formed part of some feeds). */ -}}
+      {{- $raw := .Content | replaceRE `^\s*&lt;\?xml[^>]*\?>` "" | replaceRE `(?s)<content:encoded>.*?</content:encoded>` "" -}}
+      {{- with try (transform.Unmarshal $raw) -}}
+        {{- with .Err -}}
+          {{- /* Retry once with bare ampersands escaped, then the five XML
+                 entities and numeric references restored. */ -}}
+          {{- $fixed := $raw | replaceRE `&` "&amp;" | replaceRE `&amp;(lt|gt|amp|quot|apos|#[0-9]+|#x[0-9a-fA-F]+);` "&$1;" -}}
+          {{- with try (transform.Unmarshal $fixed) -}}
+            {{- with .Err }}{{ warnf "feed %s unparseable: %s" $cfg.url . }}{{ else }}{{ $data = .Value }}{{ end -}}
+          {{- end -}}
+        {{- else -}}
+          {{- $data = .Value -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if $data -}}
+  {{- $list := slice -}}
+  {{- if eq $cfg.format "json-top" -}}
+    {{- with $data.posts }}{{ $list = . }}{{ end -}}
+  {{- else if eq $cfg.format "atom" -}}
+    {{- with $data.entry }}{{ $list = . }}{{ end -}}
+  {{- else -}}
+    {{- with $data.channel }}{{ with .item }}{{ $list = . }}{{ end }}{{ end -}}
+  {{- end -}}
+  {{- if reflect.IsMap $list }}{{ $list = slice $list }}{{ end -}}
+
+  {{- range $list -}}
+    {{- $title := "" -}}
+    {{- $url := "" -}}
+    {{- $dateRaw := "" -}}
+    {{- $summary := "" -}}
+    {{- if eq $cfg.format "json-top" -}}
+      {{- $title = .title -}}
+      {{- $url = .canonical_url -}}
+      {{- $dateRaw = .post_date -}}
+      {{- $summary = .subtitle -}}
+    {{- else if eq $cfg.format "atom" -}}
+      {{- $title = partial "feeds/text.html" .title -}}
+      {{- $dateRaw = .updated -}}
+      {{- /* Release notes: the opening paragraph only (the release's own
+             summary); the rest is lists of changes and upgrade notes. */ -}}
+      {{- $body := partial "feeds/text.html" .content -}}
+      {{- with findRE `(?s)<p>.*?</p>` $body 1 }}{{ $summary = index . 0 }}{{ else }}{{ $summary = $body }}{{ end -}}
+      {{- $link := .link -}}
+      {{- if reflect.IsMap $link -}}
+        {{- $url = index $link "-href" -}}
+      {{- else -}}
+        {{- range $link }}{{ if and (reflect.IsMap .) (eq (index . "-rel" | default "alternate") "alternate") }}{{ $url = index . "-href" }}{{ end }}{{ end -}}
+      {{- end -}}
+    {{- else -}}
+      {{- $title = partial "feeds/text.html" .title -}}
+      {{- $url = partial "feeds/text.html" .link -}}
+      {{- $dateRaw = .pubDate -}}
+      {{- $summary = partial "feeds/text.html" .description -}}
+    {{- end -}}
+
+    {{- $title = $title | default "" | plainify | htmlUnescape | strings.TrimSpace -}}
+    {{- $summary = $summary | default "" | plainify | htmlUnescape | replaceRE `(?i)co-authored-by:\s*[^@]*@\S+` "" | replaceRE `\s+` " " | strings.TrimSpace -}}
+    {{- $tag := $title -}}
+    {{- if eq $cfg.format "atom" -}}
+      {{- /* Release summary: issue and ADR references dropped, then whole
+             sentences, at most two and about 260 characters. */ -}}
+      {{- $summary = $summary | replaceRE `\s*\((?:#[0-9]+(?:,\s*)?)+\)` "" | replaceRE `\s*\(ADR-[0-9]+[^)]*\)` "" | replaceRE `\s+([,.;:])` "$1" -}}
+      {{- $note := "" -}}
+      {{- $count := 0 -}}
+      {{- $stop := false -}}
+      {{- range findRE `(?s).*?[.!?](?:\s+|$)` $summary -}}
+        {{- if not $stop -}}
+          {{- $cand := strings.TrimSpace (printf "%s %s" $note .) -}}
+          {{- if or (eq $count 0) (le (len $cand) 260) -}}
+            {{- $note = $cand }}{{ $count = add $count 1 -}}
+            {{- if ge $count 2 }}{{ $stop = true }}{{ end -}}
+          {{- else -}}
+            {{- $stop = true -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $summary = $note | default ($summary | truncate 240) | truncate 320 -}}
+      {{- /* A hand-written summary in data/milestones.yaml wins. */ -}}
+      {{- with $cfg.key }}{{ with hugo.Data.milestones }}{{ with index . $cfg.key }}{{ with index . $tag }}{{ $summary = . | strings.TrimSpace }}{{ end }}{{ end }}{{ end }}{{ end -}}
+    {{- else -}}
+      {{- $summary = $summary | truncate 180 -}}
+    {{- end -}}
+    {{- $url = $url | default "" | strings.TrimSpace -}}
+    {{- /* A bare release tag ("v0.26.4") reads better with its project name. */ -}}
+    {{- if findRE `^v?[0-9]+\.[0-9]+` $title 1 }}{{ $title = printf "%s %s" $cfg.source $title }}{{ end -}}
+
+    {{- $date := false -}}
+    {{- $unix := 0 -}}
+    {{- with $dateRaw -}}
+      {{- with try (time.AsTime .) }}{{ with .Value }}{{ $date = . }}{{ $unix = .Unix }}{{ end }}{{ end -}}
+    {{- end -}}
+
+    {{- /* Housekeeping and raw tags: titles matching a regexp in
+           params.feedExclude (config.toml) are not shown anywhere. */ -}}
+    {{- $skip := false -}}
+    {{- range site.Params.feedExclude }}{{ if findRE . $title 1 }}{{ $skip = true }}{{ end }}{{ end -}}
+
+    {{- /* Only http(s) links and titled items get through. */ -}}
+    {{- if and $title (not $skip) (or (hasPrefix $url "https://") (hasPrefix $url "http://")) -}}
+      {{- $items = $items | append (dict
+            "title" $title
+            "url" $url
+            "date" $date
+            "unix" $unix
+            "summary" $summary
+            "tag" $tag
+            "kind" $cfg.kind
+            "source" $cfg.source) -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- if ne $cfg.sort false -}}
+    {{- if ne $cfg.format "json-top" }}{{ $items = sort $items "unix" "desc" }}{{ end -}}
+  {{- end -}}
+  {{- $items = first $limit $items -}}
+  {{- $ok = gt (len $items) 0 -}}
+{{- end -}}
+
+{{- /* fetched: the feed was read, even if every item was filtered out. */ -}}
+{{- return (dict "ok" $ok "fetched" (not (not $data)) "items" $items "source" $cfg.source "home" $cfg.home "kind" $cfg.kind) -}}
