@@ -11,11 +11,11 @@ Write to [corrections@transparencycascade.org](mailto:corrections@transparencyca
 
 ## What gets corrected
 
-A **correction** fixes something an article got wrong: a fact, a name, a date, a number, a quotation or who said it. A **clarification** adds context where the original was accurate but could mislead. An **update** adds significant information that came out after publication. This log lists corrections.
+A **correction** fixes an error of fact: a fact, a name, a date, a number, a quotation or who said it. A **clarification** adds context where the original was accurate but could mislead. An **update** adds significant information that came out after publication. Fixes to spelling, grammar, style or formatting that change no fact are made without a note. This log lists corrections of fact.
 
 ## How corrections appear
 
-The corrected article carries a labeled, dated note saying what the earlier version said and what is true. We don't unpublish articles except in extraordinary circumstances. The full policy is in our [editorial policies](/about/editorial-policies/#corrections-policy), and [How we know](/about/how-we-know/) explains how we check what we publish.
+Every correction of fact carries a labeled, dated note at the top of the article saying what the earlier version said and what is true, and is listed here. This policy takes effect December 1, 2026. Corrections before that date are listed where the article carried a public note. We don't unpublish articles except in extraordinary circumstances. The full policy is in our [editorial policies](/about/editorial-policies/#corrections-policy), and [How we know](/about/how-we-know/) explains how we check what we publish.
 
 ## Corrections log
 

@@ -4,7 +4,7 @@ title: "Editorial Policies"
 
 # Editorial Standards and Policies
 
-*Full version: [Download PDF](#) | Last updated: January 1, 2026*
+*Full version: [Download PDF](#) | Last updated: December 1, 2026*
 
 *The plain-language companion to these policies is [How we know](/about/how-we-know/). Corrections are logged on our [corrections page](/corrections/).*
 
@@ -66,9 +66,12 @@ Before publishing any story that portrays an individual or organization in a neg
 
 We correct errors promptly, fully, and transparently.
 
-- **Corrections** are clearly labeled at top of article
-- **Clarifications** explain additional context
-- **Updates** note significant new information
+- **Corrections** fix an error of fact: a wrong fact, name, date, number, quotation or attribution. Every correction of fact carries a labeled, dated note at the top of the article saying what the earlier version said and what is true, and is listed on our [corrections page](/corrections/).
+- **Clarifications** explain additional context where the original was accurate but could mislead.
+- **Updates** note significant new information that came out after publication.
+- Fixes to spelling, grammar, style or formatting that do not change a fact are made without a note.
+
+This corrections policy takes effect December 1, 2026, and applies to every correction from that date.
 
 We do not unpublish articles except in extraordinary circumstances.
 
