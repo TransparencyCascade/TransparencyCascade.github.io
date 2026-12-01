@@ -1,0 +1,32 @@
+{{ define "main" }}
+<section>
+    <div class="container">
+        <header class="page-header">
+            <h1>{{ .Title }}</h1>
+            {{ with .Params.subtitle }}<p class="book-subtitle">{{ . }}</p>{{ end }}
+            {{ with .Params.byline }}<p class="book-byline">{{ . }}</p>{{ end }}
+        </header>
+        {{ if .Params.book }}
+        <div class="book-layout">
+            <aside class="book-cover">
+                {{ with .Params.cover }}
+                <img src="{{ . }}" alt="Cover of {{ $.Title }}">
+                {{ else }}
+                <div class="book-cover-placeholder">
+                    <span class="book-cover-title">{{ .Title }}</span>
+                    <span class="book-cover-note">TODO-MARK: final cover image</span>
+                </div>
+                {{ end }}
+            </aside>
+            <div class="page-content book-content">
+                {{ .Content }}
+            </div>
+        </div>
+        {{ else }}
+        <div class="page-content">
+            {{ .Content }}
+        </div>
+        {{ end }}
+    </div>
+</section>
+{{ end }}

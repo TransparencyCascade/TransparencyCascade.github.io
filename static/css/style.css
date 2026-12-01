@@ -998,6 +998,66 @@ td { color: var(--color-text-secondary); }
     font-weight: 500;
 }
 
+/* ——— Book pages ——— */
+.book-subtitle {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.35rem;
+    color: var(--color-text-secondary);
+    margin: 0.75rem 0 0;
+}
+
+.book-byline {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-dim);
+    margin: 1rem 0 0;
+}
+
+.book-layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+.book-cover img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid var(--color-border);
+}
+
+.book-cover-placeholder {
+    aspect-ratio: 2 / 3;
+    background: var(--color-bg-card);
+    border: 1px dashed var(--color-border-accent);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.25rem;
+}
+
+.book-cover-title {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    line-height: 1.15;
+    color: var(--color-text);
+}
+
+.book-cover-note {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--color-accent);
+}
+
+@media (max-width: 768px) {
+    .book-layout { grid-template-columns: 1fr; gap: 2rem; }
+    .book-cover { max-width: 200px; }
+}
+
 /* ——— Animations ——— */
 @keyframes fadeInUp {
     from {
