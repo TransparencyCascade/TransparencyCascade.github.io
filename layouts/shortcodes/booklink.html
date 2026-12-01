@@ -1,0 +1,15 @@
+{{- /*
+  Link to a page in this book's section once it is published.
+  Usage: {{< booklink path="notes" text="Notes" >}}
+  Until the target page is public (draft: false), this renders the link text
+  with "(at launch)" instead of a link, so the landing page never points at a
+  missing page. `hugo server -D` shows the live links for preview.
+*/ -}}
+{{- $path := .Get "path" -}}
+{{- $text := .Get "text" -}}
+{{- $target := site.GetPage (printf "%s/%s" .Page.Path $path) -}}
+{{- if $target -}}
+<a href="{{ $target.RelPermalink }}">{{ $text }}</a>
+{{- else -}}
+<strong>{{ $text }}</strong> (at launch)
+{{- end -}}
