@@ -13,11 +13,11 @@
             <div class="releases-grid">
                 <div>
                     <h3 class="feed-head">Pyrite</h3>
-                    {{ partial "feeds/list.html" (dict "feed" $s.pyrite "limit" 5 "summary" true "label" "Pyrite releases on GitHub") }}
+                    {{ partial "feeds/list.html" (dict "feed" $s.pyrite "limit" 5 "summary" true "class" "feed-releases" "label" "Pyrite releases on GitHub") }}
                 </div>
                 <div>
                     <h3 class="feed-head">evidence-search</h3>
-                    {{ partial "feeds/list.html" (dict "feed" $s.evidenceSearch "limit" 5 "summary" true "label" "evidence-search releases on GitHub") }}
+                    {{ partial "feeds/list.html" (dict "feed" $s.evidenceSearch "limit" 5 "summary" true "label" "evidence-search on GitHub" "empty" "No named releases yet. Development is in the open on GitHub:") }}
                 </div>
             </div>
         </section>

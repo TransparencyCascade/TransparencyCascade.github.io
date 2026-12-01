@@ -1,0 +1,28 @@
+# Hand-written release summaries, preferred over the summary taken from the
+# release notes in the GitHub Atom feed (layouts/partials/feeds/fetch.html).
+# Keyed by project (the feed's "key" in layouts/partials/feeds/sources.html),
+# then by release tag exactly as GitHub shows it. One or two plain sentences.
+# A tag with no entry here falls back to the opening of its release notes.
+
+pyrite:
+  v0.26.4: >-
+    Pyrite keeps the type you give a new entry, and treats a link to another
+    file in the same knowledge base as that entry. A folder or settings file it
+    cannot read is now named in a report instead of stopping every command.
+  v0.26.3: >-
+    More security fixes for Pyrite running as a server. A request over the
+    network can reach only the entries it has been granted, and git runs for
+    it with only that caller's own credentials.
+  v0.26.2: >-
+    Security fixes for Pyrite running as a server. A request over the network
+    can reach only the entries it has been granted, stays inside the knowledge
+    base, and cannot start unbounded work.
+  v0.26.1: >-
+    Search can include or leave out entry types, and every link says whether
+    it resolves. Requests Pyrite cannot honour are refused with a reason
+    instead of answered with nothing.
+  v0.26.0: >-
+    The index now matches the files on disk. Its health check lists the files
+    it cannot read and the index rows no file holds.
+
+evidence-search: {}

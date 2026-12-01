@@ -1,80 +1,79 @@
 {{ define "main" }}
 {{- $s := partialCached "feeds/sources.html" . "feeds" -}}
+{{- $ramm := $s.ramm -}}
 
 <div class="home">
 
-<section class="home-open">
-    <div class="container home-open-grid">
-        <div class="home-intro">
-            <img src="/img/wordmark-white.png" alt="Transparency Cascade Press" class="home-wordmark">
-            <h1 class="home-h1">Tracing the money, naming the actors, connecting the patterns</h1>
-            <p class="home-lede">Transparency Cascade Press documents institutional capture from court dockets, contracts, filings and agency reports. The work comes out three ways: reporting, data projects and open-source software.</p>
-            <ul class="home-kinds">
-                <li><a href="#reporting"><span class="mark mark-reporting" aria-hidden="true"></span>Reporting</a></li>
-                <li><a href="#data"><span class="mark mark-data" aria-hidden="true"></span>Data</a></li>
-                <li><a href="#software"><span class="mark mark-software" aria-hidden="true"></span>Software</a></li>
-            </ul>
+{{- /* The RAMM leads: the latest article, then the next few. */}}
+<section class="lead" aria-labelledby="lead-title">
+    <div class="container lead-grid">
+        <div class="lead-main">
+            <p class="lead-source"><a href="https://theramm.transparencycascade.org/">The RAMM</a><span> investigative reporting from Transparency Cascade Press</span></p>
+            {{- if $ramm.ok }}
+            {{- with index $ramm.items 0 }}
+            <h1 class="lead-title" id="lead-title"><a href="{{ .url }}">{{ .title }}</a></h1>
+            {{- with .summary }}<p class="lead-dek">{{ . }}</p>{{ end }}
+            {{- with .date }}<time class="lead-date" datetime="{{ .Format "2006-01-02" }}">{{ .Format "January 2, 2006" }}</time>{{ end }}
+            <p class="lead-actions">
+                <a class="btn btn-primary" href="https://theramm.substack.com/subscribe">Subscribe to The RAMM</a>
+                <a class="quiet-link" href="{{ .url }}">Read the article</a>
+            </p>
+            {{- end }}
+            {{- else }}
+            <h1 class="lead-title" id="lead-title"><a href="https://theramm.transparencycascade.org/">Read The RAMM</a></h1>
+            <p class="lead-dek">Investigative reporting on immigration enforcement, surveillance, the courts and institutional capture. The latest articles could not be loaded when this page was built.</p>
+            <p class="lead-actions">
+                <a class="btn btn-primary" href="https://theramm.substack.com/subscribe">Subscribe to The RAMM</a>
+            </p>
+            {{- end }}
         </div>
-        {{ partial "feeds/chronology.html" $s }}
+
+        <div class="lead-recent">
+            <h2 class="feed-head">Recent articles</h2>
+            {{- if and $ramm.ok (gt (len $ramm.items) 1) }}
+            <ol class="feed feed-recent">
+                {{- range first 4 (after 1 $ramm.items) }}
+                <li class="feed-item">
+                    {{- with .date }}<time class="feed-date" datetime="{{ .Format "2006-01-02" }}">{{ .Format "Jan 2, 2006" }}</time>{{ end }}
+                    <a class="feed-title" href="{{ .url }}">{{ .title }}</a>
+                </li>
+                {{- end }}
+            </ol>
+            {{- else }}
+            <p class="feed-fallback">See every article at <a href="https://theramm.transparencycascade.org/archive">The RAMM archive</a>.</p>
+            {{- end }}
+            <p class="lead-more"><a class="quiet-link" href="https://theramm.transparencycascade.org/archive">All articles</a></p>
+        </div>
     </div>
 </section>
 
-<div class="container strata">
+{{- /* How the parts connect. The page below follows this order. */}}
+<section class="stack" aria-labelledby="stack-title">
+    <div class="container">
+        <h2 class="stack-title" id="stack-title">How the work fits together</h2>
+        <ol class="stack-list">
+            <li class="stack-row">
+                <span class="stack-kind"><span class="mark mark-reporting" aria-hidden="true"></span>reporting</span>
+                <a class="stack-name" href="#most-read">The RAMM</a>
+                <span class="stack-role">The articles. Each claim links to its source.</span>
+            </li>
+            <li class="stack-joint">rests on</li>
+            <li class="stack-row">
+                <span class="stack-kind"><span class="mark mark-data" aria-hidden="true"></span>data</span>
+                <a class="stack-name" href="#data">The Capture Cascade timeline and the Detention Pipeline</a>
+                <span class="stack-role">The public record the articles cite: dated, sourced events, and local fights over detention, county by county.</span>
+            </li>
+            <li class="stack-joint">built and checked with</li>
+            <li class="stack-row">
+                <span class="stack-kind"><span class="mark mark-software" aria-hidden="true"></span>tools</span>
+                <a class="stack-name" href="#tools">Pyrite and evidence-search</a>
+                <span class="stack-role">Open-source software that keeps the record and searches public-records sources.</span>
+            </li>
+        </ol>
+    </div>
+</section>
 
-    <section class="stratum" id="reporting" aria-labelledby="reporting-title">
-        <div class="stratum-about">
-            <h2 class="stratum-kind" id="reporting-title"><span class="mark mark-reporting" aria-hidden="true"></span>Reporting</h2>
-            <p class="stratum-name">The RAMM</p>
-            <p class="stratum-line">Investigative reporting on immigration enforcement, surveillance, the courts and institutional capture, published as a newsletter.</p>
-            <p class="stratum-links"><a href="https://theramm.substack.com">Read The RAMM</a> <a href="https://theramm.substack.com/subscribe">Subscribe</a></p>
-        </div>
-        <div class="stratum-feed">
-            <h3 class="feed-head">Recent articles</h3>
-            {{ partial "feeds/list.html" (dict "feed" $s.ramm "limit" 4 "summary" true "label" "The RAMM") }}
-        </div>
-    </section>
-
-    <section class="stratum" id="data" aria-labelledby="data-title">
-        <div class="stratum-about">
-            <h2 class="stratum-kind" id="data-title"><span class="mark mark-data" aria-hidden="true"></span>Data</h2>
-            <p class="stratum-name">Detention Pipeline and the Capture Cascade timeline</p>
-            <p class="stratum-line">Two public databases. The Detention Pipeline tracks local fights over immigration detention, county by county. The Capture Cascade timeline records events in the capture of democratic institutions, each with its sources.</p>
-            <p class="stratum-links"><a href="https://detention-pipeline.transparencycascade.org/">Detention Pipeline</a> <a href="https://capturecascade.org/">Capture Cascade timeline</a></p>
-        </div>
-        <div class="stratum-feed stratum-feed-split">
-            <div>
-                <h3 class="feed-head">Detention Pipeline updates</h3>
-                {{ partial "feeds/list.html" (dict "feed" $s.detentionPipeline "limit" 2 "label" "detention-pipeline.transparencycascade.org") }}
-            </div>
-            <div>
-                <h3 class="feed-head">New on the timeline</h3>
-                {{ partial "feeds/list.html" (dict "feed" $s.captureCascade "limit" 2 "label" "capturecascade.org") }}
-            </div>
-        </div>
-    </section>
-
-    <section class="stratum" id="software" aria-labelledby="software-title">
-        <div class="stratum-about">
-            <h2 class="stratum-kind" id="software-title"><span class="mark mark-software" aria-hidden="true"></span>Software</h2>
-            <p class="stratum-name">Pyrite and evidence-search</p>
-            <p class="stratum-line">The open-source tools behind the research. Pyrite keeps a knowledge base as Markdown files in git. evidence-search queries public-records sources and reports when a record is verifiably absent.</p>
-            <p class="stratum-links"><a href="/open-source/">About the tools</a> <a href="https://pyrite.wiki">pyrite.wiki</a></p>
-        </div>
-        <div class="stratum-feed stratum-feed-split">
-            <div>
-                <h3 class="feed-head">Pyrite releases</h3>
-                {{ partial "feeds/list.html" (dict "feed" $s.pyrite "limit" 2 "label" "Pyrite releases on GitHub") }}
-            </div>
-            <div>
-                <h3 class="feed-head">evidence-search releases</h3>
-                {{ partial "feeds/list.html" (dict "feed" $s.evidenceSearch "limit" 2 "label" "evidence-search releases on GitHub") }}
-            </div>
-        </div>
-    </section>
-
-</div>
-
-<section class="top-read" aria-labelledby="top-title">
+<section class="top-read" id="most-read" aria-labelledby="top-title">
     <div class="container">
         <div class="top-head">
             <h2 class="top-title" id="top-title">Most read on The RAMM</h2>
@@ -96,6 +95,48 @@
         {{- end }}
     </div>
 </section>
+
+<div class="container support">
+
+    <section class="support-band" id="data" aria-labelledby="data-title">
+        <div class="support-about">
+            <h2 class="support-title" id="data-title"><span class="mark mark-data" aria-hidden="true"></span>The data the reporting rests on</h2>
+            <p class="support-line">Two public datasets, each entry with its sources.</p>
+        </div>
+        <div class="support-cols">
+            <div class="project">
+                <h3 class="project-name"><a href="https://capturecascade.org/">Capture Cascade timeline</a></h3>
+                <p class="project-line">Events in the capture of democratic institutions.</p>
+                {{ partial "feeds/list.html" (dict "feed" $s.captureCascade "limit" 3 "class" "feed-compact" "label" "capturecascade.org") }}
+            </div>
+            <div class="project">
+                <h3 class="project-name"><a href="https://detention-pipeline.transparencycascade.org/">Detention Pipeline</a></h3>
+                <p class="project-line">Local fights over immigration detention, county by county.</p>
+                {{ partial "feeds/list.html" (dict "feed" $s.detentionPipeline "limit" 3 "class" "feed-compact" "label" "detention-pipeline.transparencycascade.org") }}
+            </div>
+        </div>
+    </section>
+
+    <section class="support-band" id="tools" aria-labelledby="tools-title">
+        <div class="support-about">
+            <h2 class="support-title" id="tools-title"><span class="mark mark-software" aria-hidden="true"></span>The tools that build and check it</h2>
+            <p class="support-line">Open source, free for anyone to use. <a class="quiet-link" href="/open-source/">About the tools</a></p>
+        </div>
+        <div class="support-cols">
+            <div class="project">
+                <h3 class="project-name"><a href="https://pyrite.wiki">Pyrite</a></h3>
+                <p class="project-line">Keeps a knowledge base as Markdown files in git.</p>
+                {{ partial "feeds/list.html" (dict "feed" $s.pyrite "limit" 2 "summary" true "class" "feed-compact feed-releases" "label" "Pyrite releases on GitHub") }}
+            </div>
+            <div class="project">
+                <h3 class="project-name"><a href="https://github.com/markramm/evidence-search">evidence-search</a></h3>
+                <p class="project-line">Searches public-records sources and reports when a record is verifiably absent.</p>
+                {{ partial "feeds/list.html" (dict "feed" $s.evidenceSearch "limit" 2 "summary" true "class" "feed-compact feed-releases" "label" "evidence-search on GitHub" "empty" "No named releases yet. Development is in the open on GitHub:") }}
+            </div>
+        </div>
+    </section>
+
+</div>
 
 <section class="home-about" aria-labelledby="about-title">
     <div class="container home-about-grid">

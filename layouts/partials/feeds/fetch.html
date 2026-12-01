@@ -9,9 +9,12 @@
     home    the source's own page, used for the fallback link
     limit   maximum items returned (default 10)
     sort    true to sort newest first (default true; json-top keeps its ranking)
+    key     project key in data/milestones.yaml for hand-written release
+            summaries (atom only), e.g. "pyrite"
 
-  Returns (dict): ok (bool), items (slice of dicts with title, url, date,
-  unix, summary, kind, source), source, home.
+  Returns (dict): ok (bool), fetched (bool: read, even if nothing passed the
+  filters), items (slice of dicts with title, url, date,
+  unix, summary, tag, kind, source), source, home.
 
   Never breaks the build: every remote call and parse is wrapped in try, and a
   failure returns ok=false so callers render a plain link instead. Feed text is
@@ -78,7 +81,10 @@
     {{- else if eq $cfg.format "atom" -}}
       {{- $title = partial "feeds/text.html" .title -}}
       {{- $dateRaw = .updated -}}
-      {{- $summary = partial "feeds/text.html" .content -}}
+      {{- /* Release notes: the opening paragraph only (the release's own
+             summary); the rest is lists of changes and upgrade notes. */ -}}
+      {{- $body := partial "feeds/text.html" .content -}}
+      {{- with findRE `(?s)<p>.*?</p>` $body 1 }}{{ $summary = index . 0 }}{{ else }}{{ $summary = $body }}{{ end -}}
       {{- $link := .link -}}
       {{- if reflect.IsMap $link -}}
         {{- $url = index $link "-href" -}}
@@ -93,7 +99,32 @@
     {{- end -}}
 
     {{- $title = $title | default "" | plainify | htmlUnescape | strings.TrimSpace -}}
-    {{- $summary = $summary | default "" | plainify | htmlUnescape | replaceRE `(?i)co-authored-by:\s*[^@]*@\S+` "" | replaceRE `\s+` " " | strings.TrimSpace | truncate 180 -}}
+    {{- $summary = $summary | default "" | plainify | htmlUnescape | replaceRE `(?i)co-authored-by:\s*[^@]*@\S+` "" | replaceRE `\s+` " " | strings.TrimSpace -}}
+    {{- $tag := $title -}}
+    {{- if eq $cfg.format "atom" -}}
+      {{- /* Release summary: issue and ADR references dropped, then whole
+             sentences, at most two and about 260 characters. */ -}}
+      {{- $summary = $summary | replaceRE `\s*\((?:#[0-9]+(?:,\s*)?)+\)` "" | replaceRE `\s*\(ADR-[0-9]+[^)]*\)` "" | replaceRE `\s+([,.;:])` "$1" -}}
+      {{- $note := "" -}}
+      {{- $count := 0 -}}
+      {{- $stop := false -}}
+      {{- range findRE `(?s).*?[.!?](?:\s+|$)` $summary -}}
+        {{- if not $stop -}}
+          {{- $cand := strings.TrimSpace (printf "%s %s" $note .) -}}
+          {{- if or (eq $count 0) (le (len $cand) 260) -}}
+            {{- $note = $cand }}{{ $count = add $count 1 -}}
+            {{- if ge $count 2 }}{{ $stop = true }}{{ end -}}
+          {{- else -}}
+            {{- $stop = true -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $summary = $note | default ($summary | truncate 240) | truncate 320 -}}
+      {{- /* A hand-written summary in data/milestones.yaml wins. */ -}}
+      {{- with $cfg.key }}{{ with hugo.Data.milestones }}{{ with index . $cfg.key }}{{ with index . $tag }}{{ $summary = . | strings.TrimSpace }}{{ end }}{{ end }}{{ end }}{{ end -}}
+    {{- else -}}
+      {{- $summary = $summary | truncate 180 -}}
+    {{- end -}}
     {{- $url = $url | default "" | strings.TrimSpace -}}
     {{- /* A bare release tag ("v0.26.4") reads better with its project name. */ -}}
     {{- if findRE `^v?[0-9]+\.[0-9]+` $title 1 }}{{ $title = printf "%s %s" $cfg.source $title }}{{ end -}}
@@ -117,6 +148,7 @@
             "date" $date
             "unix" $unix
             "summary" $summary
+            "tag" $tag
             "kind" $cfg.kind
             "source" $cfg.source) -}}
     {{- end -}}
@@ -129,4 +161,5 @@
   {{- $ok = gt (len $items) 0 -}}
 {{- end -}}
 
-{{- return (dict "ok" $ok "items" $items "source" $cfg.source "home" $cfg.home "kind" $cfg.kind) -}}
+{{- /* fetched: the feed was read, even if every item was filtered out. */ -}}
+{{- return (dict "ok" $ok "fetched" (not (not $data)) "items" $items "source" $cfg.source "home" $cfg.home "kind" $cfg.kind) -}}
