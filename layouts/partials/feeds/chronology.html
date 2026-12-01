@@ -1,0 +1,71 @@
+{{- /* "The record, updated": the latest items from every feed in one list,
+  tagged by kind, with a four-lane strip above it that plots every item the
+  feeds hold over the last 13 weeks. Input: the dict from feeds/sources.html. */ -}}
+{{- $s := . -}}
+{{- $kinds := slice "reporting" "data" "software" "book" -}}
+{{- $days := 91 -}}
+{{- $now := now.Unix -}}
+
+{{- /* At most two per source in the list, so one busy feed can't fill it. */ -}}
+{{- $list := slice -}}
+{{- $all := slice -}}
+{{- range $key := slice "ramm" "captureCascade" "detentionPipeline" "pyrite" "evidenceSearch" "book" -}}
+  {{- $f := index $s $key -}}
+  {{- if $f.ok -}}
+    {{- $list = $list | append (first (cond (eq $key "book") 1 2) $f.items) -}}
+    {{- $all = $all | append $f.items -}}
+  {{- end -}}
+{{- end -}}
+{{- $list = first 9 (sort $list "unix" "desc") -}}
+
+{{- /* Lane data: one tick per item dated inside the window. */ -}}
+{{- $lanes := dict -}}
+{{- $counts := slice -}}
+{{- range $k := $kinds -}}
+  {{- $ticks := slice -}}
+  {{- range where $all "kind" $k -}}
+    {{- if gt .unix 0 -}}
+      {{- $ago := div (sub $now .unix) 86400 -}}
+      {{- if lt $ago 0 }}{{ $ago = 0 }}{{ end -}}
+      {{- if lt $ago $days }}{{ $ticks = $ticks | append $ago }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $lanes = merge $lanes (dict $k $ticks) -}}
+  {{- $counts = $counts | append (printf "%d %s" (len $ticks) $k) -}}
+{{- end -}}
+
+<section class="record" aria-labelledby="record-title">
+  <div class="record-head">
+    <h2 id="record-title" class="record-title">The record, updated</h2>
+    <p class="record-note">Rebuilt daily from each project&rsquo;s feed. Last built <time datetime="{{ now.Format "2006-01-02" }}">{{ now.Format "January 2, 2006" }}</time>.</p>
+  </div>
+
+  <figure class="strip" role="img" aria-label="Items in the feeds over the last 13 weeks: {{ delimit $counts ", " }}.">
+    {{- range $k := $kinds }}
+    <div class="strip-lane">
+      <span class="strip-label"><span class="mark mark-{{ $k }}" aria-hidden="true"></span>{{ $k }}</span>
+      <svg class="strip-svg" viewBox="0 0 {{ $days }} 10" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <rect class="strip-week" x="{{ sub $days 7 }}" y="0" width="7" height="10"></rect>
+        {{- range index $lanes $k }}
+        {{- $x := sub $days (add . 0.5) }}
+        <line class="strip-tick{{ if lt . 7 }} is-new{{ end }}" x1="{{ $x }}" x2="{{ $x }}" y1="1" y2="9"></line>
+        {{- end }}
+      </svg>
+    </div>
+    {{- end }}
+    <figcaption class="strip-axis"><span>13 weeks ago</span><span class="strip-axis-new">last 7 days</span></figcaption>
+  </figure>
+
+  <ol class="record-list">
+    {{- range $list }}
+    <li class="record-item{{ if and (gt .unix 0) (lt (sub now.Unix .unix) 604800) }} is-new{{ end }}">
+      {{- with .date }}<time class="record-date" datetime="{{ .Format "2006-01-02" }}">{{ .Format "Jan 2" }}</time>{{ else }}<span class="record-date"></span>{{ end }}
+      <span class="record-kind"><span class="mark mark-{{ .kind }}" aria-hidden="true"></span>{{ .kind }}</span>
+      <span class="record-body">
+        <a class="record-link" href="{{ .url }}">{{ .title }}</a>
+        <span class="record-source">{{ .source }}</span>
+      </span>
+    </li>
+    {{- end }}
+  </ol>
+</section>

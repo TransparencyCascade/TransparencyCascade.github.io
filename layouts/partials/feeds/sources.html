@@ -1,0 +1,21 @@
+{{- /* Every feed the site shows, fetched once per build. Call with
+       partialCached "feeds/sources.html" . "feeds". */ -}}
+{{- $f := site.Params.feeds -}}
+{{- $s := dict
+  "ramm" (partial "feeds/fetch.html" (dict "url" $f.ramm "format" "rss" "kind" "reporting" "source" "The RAMM" "home" "https://theramm.transparencycascade.org/" "limit" 20))
+  "rammTop" (partial "feeds/fetch.html" (dict "url" $f.rammTop "format" "json-top" "kind" "reporting" "source" "The RAMM" "home" "https://theramm.transparencycascade.org/archive?sort=top" "limit" 6))
+  "captureCascade" (partial "feeds/fetch.html" (dict "url" $f.captureCascade "format" "rss" "kind" "data" "source" "Capture Cascade" "home" "https://capturecascade.org/" "limit" 60))
+  "detentionPipeline" (partial "feeds/fetch.html" (dict "url" $f.detentionPipeline "format" "rss" "kind" "data" "source" "Detention Pipeline" "home" "https://detention-pipeline.transparencycascade.org/" "limit" 20))
+  "pyrite" (partial "feeds/fetch.html" (dict "url" $f.pyrite "format" "atom" "kind" "software" "source" "Pyrite" "home" "https://github.com/pyrite-wiki/pyrite/releases" "limit" 10))
+  "evidenceSearch" (partial "feeds/fetch.html" (dict "url" $f.evidenceSearch "format" "atom" "kind" "software" "source" "evidence-search" "home" "https://github.com/markramm/evidence-search/releases" "limit" 10))
+-}}
+{{- /* The book is local: its pages on this site. */ -}}
+{{- $book := slice -}}
+{{- with site.GetPage "/books/the-garage-is-everywhere" -}}
+  {{- $book = $book | append (dict "title" "Book page for The Garage Is Everywhere" "url" .RelPermalink "date" .Date "unix" .Date.Unix "summary" "" "kind" "book" "source" "Book") -}}
+  {{- range .Pages.ByDate.Reverse -}}
+    {{- $book = $book | append (dict "title" .Title "url" .RelPermalink "date" .Date "unix" .Date.Unix "summary" "" "kind" "book" "source" "Book") -}}
+  {{- end -}}
+{{- end -}}
+{{- $s = merge $s (dict "book" (dict "ok" (gt (len $book) 0) "items" $book "source" "Book" "home" "/books/the-garage-is-everywhere/" "kind" "book")) -}}
+{{- return $s -}}

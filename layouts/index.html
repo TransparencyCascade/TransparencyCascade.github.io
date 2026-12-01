@@ -1,185 +1,156 @@
 {{ define "main" }}
+{{- $s := partialCached "feeds/sources.html" . "feeds" -}}
 
-<!-- Hero -->
-<section class="hero hero-map">
-    <div class="container" style="position:relative; z-index:2;">
-        <div class="hero-text-box">
-            <img src="/img/wordmark-white.png" alt="Transparency Cascade Press" class="hero-wordmark">
-            <h1>Tracing the money, naming the actors, connecting the patterns</h1>
-            <p class="hero-subtitle">Independent investigative infrastructure to document institutional capture &mdash; from the reporting that breaks the news, to the data tools that make the patterns visible, to the historical timeline that shows how we got here.</p>
+<div class="home">
+
+<section class="home-open">
+    <div class="container home-open-grid">
+        <div class="home-intro">
+            <img src="/img/wordmark-white.png" alt="Transparency Cascade Press" class="home-wordmark">
+            <h1 class="home-h1">Tracing the money, naming the actors, connecting the patterns</h1>
+            <p class="home-lede">Transparency Cascade Press documents institutional capture from court dockets, contracts, filings and agency reports. The work comes out four ways: reporting, data projects, open-source software and a book.</p>
+            <ul class="home-kinds">
+                <li><a href="#reporting"><span class="mark mark-reporting" aria-hidden="true"></span>Reporting</a></li>
+                <li><a href="#data"><span class="mark mark-data" aria-hidden="true"></span>Data</a></li>
+                <li><a href="#software"><span class="mark mark-software" aria-hidden="true"></span>Software</a></li>
+                <li><a href="#book"><span class="mark mark-book" aria-hidden="true"></span>Book</a></li>
+            </ul>
         </div>
+        {{ partial "feeds/chronology.html" $s }}
     </div>
 </section>
 
-<!-- Platform -->
-<section class="section">
-    <div class="container">
-        <div class="platform-grid">
+<div class="container strata">
 
-            <a href="https://detention-pipeline.transparencycascade.org/" class="platform-card platform-featured">
-                <div class="platform-badge">Featured</div>
-                <div class="platform-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 12h18M3 17h18"/><circle cx="7" cy="7" r="2" fill="currentColor" stroke="none" opacity="0.6"/><circle cx="14" cy="12" r="2" fill="currentColor" stroke="none" opacity="0.6"/><circle cx="10" cy="17" r="2" fill="currentColor" stroke="none" opacity="0.6"/></svg>
-                </div>
-                <h3>Detention Pipeline</h3>
-                <p class="platform-desc">Early-warning system tracking ICE detention expansion across 1,988 U.S. counties. Interactive heat map, facility directory, coverage gaps, FOIA generator. The data layer for our detention investigation.</p>
-                <div class="platform-stats">
-                    <span><strong>6,000+</strong> pages</span>
-                    <span><strong>1,988</strong> counties</span>
-                    <span><strong>1,189</strong> facilities</span>
-                </div>
-                <span class="platform-cta">Explore the data &rarr;</span>
-            </a>
-
-            <a href="https://theramm.substack.com" class="platform-card">
-                <div class="platform-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                </div>
-                <h3>The RAMM</h3>
-                <p class="platform-desc">Investigative reporting on institutional capture, the Epstein files, the detention architecture, and democratic accountability. The journalism that drives the data.</p>
-                <div class="platform-stats">
-                    <span><strong>52+</strong> investigations</span>
-                    <span><strong>6</strong> series</span>
-                </div>
-                <span class="platform-cta">Read the reporting &rarr;</span>
-            </a>
-
-            <a href="https://capturecascade.org" class="platform-card">
-                <div class="platform-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><line x1="6" y1="6" x2="6" y2="10"/><line x1="12" y1="4" x2="12" y2="10"/><line x1="18" y1="7" x2="18" y2="10"/></svg>
-                </div>
-                <h3>Capture Cascade Timeline</h3>
-                <p class="platform-desc">4,700+ documented events tracing five decades of institutional capture &mdash; the actors, mechanisms, and money flows that transformed American democracy. Every claim sourced.</p>
-                <div class="platform-stats">
-                    <span><strong>4,700+</strong> events</span>
-                    <span><strong>374</strong> actor profiles</span>
-                    <span><strong>1971&ndash;2026</strong></span>
-                </div>
-                <span class="platform-cta">Explore the timeline &rarr;</span>
-            </a>
-
+    <section class="stratum" id="reporting" aria-labelledby="reporting-title">
+        <div class="stratum-about">
+            <h2 class="stratum-kind" id="reporting-title"><span class="mark mark-reporting" aria-hidden="true"></span>Reporting</h2>
+            <p class="stratum-name">The RAMM</p>
+            <p class="stratum-line">Investigative reporting on immigration enforcement, surveillance, the courts and institutional capture, published as a newsletter.</p>
+            <p class="stratum-links"><a href="https://theramm.substack.com">Read The RAMM</a> <a href="https://theramm.substack.com/subscribe">Subscribe</a></p>
         </div>
-    </div>
-</section>
+        <div class="stratum-feed">
+            <h3 class="feed-head">Recent articles</h3>
+            {{ partial "feeds/list.html" (dict "feed" $s.ramm "limit" 4 "summary" true "label" "The RAMM") }}
+        </div>
+    </section>
 
-<!-- Breaking -->
-<section class="section">
-    <div class="container">
-        <div class="section-header">
-            <h2 class="section-title">Latest</h2>
-            <a href="https://theramm.substack.com" class="section-link">All articles &rarr;</a>
+    <section class="stratum" id="data" aria-labelledby="data-title">
+        <div class="stratum-about">
+            <h2 class="stratum-kind" id="data-title"><span class="mark mark-data" aria-hidden="true"></span>Data</h2>
+            <p class="stratum-name">Detention Pipeline and the Capture Cascade timeline</p>
+            <p class="stratum-line">Two public databases. The Detention Pipeline tracks local fights over immigration detention, county by county. The Capture Cascade timeline records events in the capture of democratic institutions, each with its sources.</p>
+            <p class="stratum-links"><a href="https://detention-pipeline.transparencycascade.org/">Detention Pipeline</a> <a href="https://capturecascade.org/">Capture Cascade timeline</a></p>
         </div>
-        <div class="latest-grid">
-            <a href="https://theramm.substack.com/p/is-your-county-being-targeted-for" class="latest-card latest-featured">
-                <div class="card-series series-red">Detention Pipeline</div>
-                <h3 class="card-title">Is Your County Being Targeted for ICE Detention?</h3>
-                <p class="card-excerpt">We built a public data tool tracking 17,000+ signals across 1,988 counties. Look up yours.</p>
-                <div class="card-date">April 2026</div>
-            </a>
-            <a href="https://theramm.substack.com/p/the-blueprint-for-americas-detention" class="latest-card">
-                <div class="card-series series-red">After the Arrest</div>
-                <h3 class="card-title">The Blueprint for America's Detention Camps</h3>
-                <div class="card-date">April 2026</div>
-            </a>
-            <a href="https://theramm.substack.com/p/the-moral-battlefield-part-4" class="latest-card">
-                <div class="card-series">The Moral Battlefield</div>
-                <h3 class="card-title">The Institutional Cascade</h3>
-                <div class="card-date">March 2026</div>
-            </a>
-            <a href="https://theramm.substack.com/p/a-senator-said-epstein-explains-trump" class="latest-card">
-                <div class="card-series">The Epstein Files</div>
-                <h3 class="card-title">A Senator Said Epstein Explains Trump and Russia. He&rsquo;s Right.</h3>
-                <div class="card-date">March 2026</div>
-            </a>
-        </div>
-    </div>
-</section>
-
-<!-- Investigative Series -->
-<section class="section">
-    <div class="container">
-        <div class="section-header">
-            <h2 class="section-title">Investigative Series</h2>
-        </div>
-        <div class="series-grid">
-            <a href="https://theramm.substack.com/p/series-index-after-the-arrest" class="series-card">
-                <div class="series-count">6 Parts</div>
-                <h3 class="series-name">After the Arrest</h3>
-                <p class="series-desc">What happens after ICE takes someone. Detention infrastructure, jurisdictional shell games, and the engineered darkness that hides abuse.</p>
-            </a>
-            <a href="https://theramm.substack.com/p/the-moral-battlefield" class="series-card">
-                <div class="series-count">4 Parts</div>
-                <h3 class="series-name">The Moral Battlefield</h3>
-                <p class="series-desc">How institutional capture operates through moral framing, religious infrastructure, and the co-option of faith communities.</p>
-            </a>
-            <a href="https://theramm.substack.com/p/the-gamergate-army-gets-badges-and" class="series-card">
-                <div class="series-count">7 Parts</div>
-                <h3 class="series-name">The Gamergate Pipeline</h3>
-                <p class="series-desc">From 4chan to federal power. How a 22-year radicalization pipeline built the enforcement apparatus.</p>
-            </a>
-            <a href="https://theramm.substack.com/p/the-epstein-files" class="series-card">
-                <div class="series-count">Ongoing</div>
-                <h3 class="series-name">The Epstein Files</h3>
-                <p class="series-desc">What 2,895 documents reveal about intelligence networks, offshore finance, and the infrastructure of elite impunity.</p>
-            </a>
-            <a href="https://theramm.substack.com/p/elbowsup" class="series-card">
-                <div class="series-count">8 Parts</div>
-                <h3 class="series-name">#ElbowsUp</h3>
-                <p class="series-desc">Speculative fiction exploring constitutional crisis, federal occupation, and the mechanics of resistance.</p>
-            </a>
-            <a href="https://theramm.substack.com/p/the-detention-architecture-an-investigation" class="series-card series-featured">
-                <div class="series-count">Breaking</div>
-                <h3 class="series-name">The Detention Architecture</h3>
-                <p class="series-desc">A leaked proposal reveals how former ICE officials help sheriffs build detention campuses designed to hide in plain sight.</p>
-            </a>
-        </div>
-    </div>
-</section>
-
-<!-- About Brief -->
-<section class="section">
-    <div class="container">
-        <div class="about-brief">
+        <div class="stratum-feed stratum-feed-split">
             <div>
-                <div class="section-header">
-                    <h2 class="section-title">About</h2>
-                    <a href="/about/" class="section-link">Full bio &amp; policies &rarr;</a>
-                </div>
-                <p><strong>Transparency Cascade Press</strong> is an independent investigative journalism operation founded by <strong>Mark Ramm</strong>, a writer and researcher with 20+ years of publication experience including a book with Prentice Hall and articles for O'Reilly Media.</p>
-                <p>We adhere to the <a href="https://www.spj.org/spj-code-of-ethics/">Society of Professional Journalists Code of Ethics</a> and publish our <a href="/about/editorial-policies/">editorial policies</a> publicly. Our methodology prioritizes documentary evidence, multiple independent sources, and transparent corrections.</p>
-                <p>Transparency Cascade Press, LLC is a Michigan limited liability company with no external investors and no hidden stakeholders.</p>
+                <h3 class="feed-head">Detention Pipeline updates</h3>
+                {{ partial "feeds/list.html" (dict "feed" $s.detentionPipeline "limit" 2 "label" "detention-pipeline.transparencycascade.org") }}
             </div>
-            <div class="about-sidebar">
-                <h3>Contact</h3>
-                <ul class="contact-list">
-                    <li>
-                        <span class="contact-label">Tips</span>
-                        <a href="mailto:tips@transparencycascade.org">tips@transparencycascade.org</a>
-                    </li>
-                    <li>
-                        <span class="contact-label">Press</span>
-                        <a href="mailto:press@transparencycascade.org">press@transparencycascade.org</a>
-                    </li>
-                    <li>
-                        <span class="contact-label">General</span>
-                        <a href="mailto:contact@transparencycascade.org">contact@transparencycascade.org</a>
-                    </li>
-                </ul>
-                <p style="font-size: 0.82rem; color: var(--color-text-dim); margin-top: 1rem;">Encrypted communication available. Signal and SecureDrop details on request.</p>
+            <div>
+                <h3 class="feed-head">New on the timeline</h3>
+                {{ partial "feeds/list.html" (dict "feed" $s.captureCascade "limit" 3 "label" "capturecascade.org") }}
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- Subscribe CTA -->
-<section class="section">
+    <section class="stratum" id="software" aria-labelledby="software-title">
+        <div class="stratum-about">
+            <h2 class="stratum-kind" id="software-title"><span class="mark mark-software" aria-hidden="true"></span>Software</h2>
+            <p class="stratum-name">Pyrite and evidence-search</p>
+            <p class="stratum-line">The open-source tools behind the research. Pyrite keeps a knowledge base as Markdown files in git. evidence-search queries public-records sources and reports when a record is verifiably absent.</p>
+            <p class="stratum-links"><a href="/open-source/">About the tools</a> <a href="https://pyrite.wiki">pyrite.wiki</a></p>
+        </div>
+        <div class="stratum-feed stratum-feed-split">
+            <div>
+                <h3 class="feed-head">Pyrite releases</h3>
+                {{ partial "feeds/list.html" (dict "feed" $s.pyrite "limit" 2 "label" "Pyrite releases on GitHub") }}
+            </div>
+            <div>
+                <h3 class="feed-head">evidence-search releases</h3>
+                {{ partial "feeds/list.html" (dict "feed" $s.evidenceSearch "limit" 2 "label" "evidence-search releases on GitHub") }}
+            </div>
+        </div>
+    </section>
+
+    <section class="stratum" id="book" aria-labelledby="book-title">
+        {{- $book := site.GetPage "/books/the-garage-is-everywhere" }}
+        <div class="stratum-about">
+            <h2 class="stratum-kind" id="book-title"><span class="mark mark-book" aria-hidden="true"></span>Book</h2>
+            <p class="stratum-name"><cite>The Garage Is Everywhere</cite></p>
+            {{- with $book }}{{ with .Params.subtitle }}<p class="stratum-line">{{ . }}. By Mark Ramm.</p>{{ end }}{{ end }}
+            <p class="stratum-links"><a href="/books/the-garage-is-everywhere/">About the book</a></p>
+        </div>
+        <div class="stratum-feed">
+            {{- with $book }}
+            <p class="stratum-excerpt">{{ .Summary | plainify | htmlUnescape | truncate 300 }}</p>
+            {{- with .Pages.ByTitle }}
+            <h3 class="feed-head">Notes, dockets and corrections</h3>
+            <ul class="feed feed-plain">
+                {{- range . }}
+                <li class="feed-item"><a class="feed-title" href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+                {{- end }}
+            </ul>
+            {{- end }}
+            {{- end }}
+        </div>
+    </section>
+
+</div>
+
+<section class="top-read" aria-labelledby="top-title">
     <div class="container">
-        <div class="subscribe-cta">
-            <h2>Independent journalism depends on readers</h2>
-            <p>Subscribe to The RAMM for investigative journalism on institutional capture, the Epstein files, and democratic accountability.</p>
-            <a href="https://theramm.substack.com/subscribe" class="btn btn-primary">Subscribe</a>
+        <div class="top-head">
+            <h2 class="top-title" id="top-title">Most read on The RAMM</h2>
+            <a class="quiet-link" href="https://theramm.transparencycascade.org/archive?sort=top">Full archive</a>
+        </div>
+        {{- with $s.rammTop }}
+        {{- if .ok }}
+        <ol class="top-list">
+            {{- range .items }}
+            <li class="top-item">
+                <a class="top-link" href="{{ .url }}">{{ .title }}</a>
+                {{- with .summary }}<p class="top-sub">{{ . }}</p>{{ end }}
+            </li>
+            {{- end }}
+        </ol>
+        {{- else }}
+        <p class="feed-fallback">The most-read list could not be loaded when this page was built. See it at <a href="{{ .home }}">The RAMM archive</a>.</p>
+        {{- end }}
+        {{- end }}
+    </div>
+</section>
+
+<section class="home-about" aria-labelledby="about-title">
+    <div class="container home-about-grid">
+        <div>
+            <h2 class="home-h2" id="about-title">About</h2>
+            <p><strong>Transparency Cascade Press</strong> is an independent investigative journalism operation founded by <strong>Mark Ramm</strong>, a writer and researcher with 20+ years of publication experience including a book with Prentice Hall and articles for O'Reilly Media.</p>
+            <p>We adhere to the <a href="https://www.spj.org/spj-code-of-ethics/">Society of Professional Journalists Code of Ethics</a> and publish our <a href="/about/editorial-policies/">editorial policies</a> publicly. Our methodology prioritizes documentary evidence, multiple independent sources, and transparent corrections.</p>
+            <p>Transparency Cascade Press, LLC is a Michigan limited liability company with no external investors and no hidden stakeholders.</p>
+            <p><a class="quiet-link" href="/about/">Full bio and policies</a></p>
+        </div>
+        <div class="home-contact">
+            <h2 class="home-h2">Contact</h2>
+            <dl class="contact-dl">
+                <dt>Tips</dt><dd><a href="mailto:tips@transparencycascade.org">tips@transparencycascade.org</a></dd>
+                <dt>Press</dt><dd><a href="mailto:press@transparencycascade.org">press@transparencycascade.org</a></dd>
+                <dt>General</dt><dd><a href="mailto:contact@transparencycascade.org">contact@transparencycascade.org</a></dd>
+            </dl>
+            <p class="contact-note">Encrypted communication available. Signal and SecureDrop details on request.</p>
         </div>
     </div>
 </section>
 
+<section class="home-subscribe">
+    <div class="container home-subscribe-inner">
+        <div>
+            <h2 class="home-h2">Independent journalism depends on readers</h2>
+            <p>Subscribe to The RAMM for investigative journalism on institutional capture, the Epstein files, and democratic accountability.</p>
+        </div>
+        <a href="https://theramm.substack.com/subscribe" class="btn btn-primary">Subscribe</a>
+    </div>
+</section>
+
+</div>
 {{ end }}

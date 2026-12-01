@@ -5,6 +5,10 @@ on:
   push:
     branches: ["main"]
   workflow_dispatch:
+  # Daily rebuild so the build-time feed lists on the homepage and
+  # /open-source/ stay current (layouts/partials/feeds/). 06:23 UTC.
+  schedule:
+    - cron: "23 6 * * *"
 
 permissions:
   contents: read
@@ -23,7 +27,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      HUGO_VERSION: 0.121.0
+      # 0.141+ is required for the `try` function the feed partials use.
+      HUGO_VERSION: 0.168.0
     steps:
       - name: Install Hugo CLI
         run: |

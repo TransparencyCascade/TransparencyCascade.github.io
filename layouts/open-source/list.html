@@ -1,0 +1,26 @@
+{{ define "main" }}
+{{- $s := partialCached "feeds/sources.html" . "feeds" -}}
+<section>
+    <div class="container">
+        <header class="page-header">
+            <h1>{{ .Title }}</h1>
+        </header>
+        <div class="page-content">
+            {{ .Content }}
+        </div>
+        <section class="releases" aria-labelledby="releases-title">
+            <h2 id="releases-title">Recent releases</h2>
+            <div class="releases-grid">
+                <div>
+                    <h3 class="feed-head">Pyrite</h3>
+                    {{ partial "feeds/list.html" (dict "feed" $s.pyrite "limit" 5 "summary" true "label" "Pyrite releases on GitHub") }}
+                </div>
+                <div>
+                    <h3 class="feed-head">evidence-search</h3>
+                    {{ partial "feeds/list.html" (dict "feed" $s.evidenceSearch "limit" 5 "summary" true "label" "evidence-search releases on GitHub") }}
+                </div>
+            </div>
+        </section>
+    </div>
+</section>
+{{ end }}

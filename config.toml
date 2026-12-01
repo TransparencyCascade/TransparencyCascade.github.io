@@ -37,3 +37,20 @@ title = "Transparency Cascade Press"
     name = "Subscribe"
     url = "https://theramm.substack.com/subscribe"
     weight = 7
+
+# Remote feeds fetched at build time (layouts/partials/feeds/). A failed fetch
+# renders a plain link to the source; it never fails the build.
+[caches]
+  [caches.getresource]
+    dir = ":cacheDir/:project"
+    maxAge = "6h"
+
+[params.feeds]
+  ramm = "https://theramm.transparencycascade.org/feed"
+  rammTop = "https://theramm.transparencycascade.org/api/v1/archive?sort=top&limit=6"
+  captureCascade = "https://capturecascade.org/index.xml"
+  # The site-wide /index.xml is ~10 MB of raw entry records in alphabetical
+  # order; /blog/index.xml is the site's own dated updates feed.
+  detentionPipeline = "https://detention-pipeline.transparencycascade.org/blog/index.xml"
+  pyrite = "https://github.com/pyrite-wiki/pyrite/releases.atom"
+  evidenceSearch = "https://github.com/markramm/evidence-search/releases.atom"

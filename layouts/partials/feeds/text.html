@@ -1,0 +1,5 @@
+{{- /* A feed field as a plain string: either a string, or a map with #text
+       when the element carries attributes. */ -}}
+{{- $v := . -}}
+{{- if reflect.IsMap $v }}{{ $v = index $v "#text" | default "" }}{{ end -}}
+{{- return (printf "%v" ($v | default "")) -}}
