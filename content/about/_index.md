@@ -36,6 +36,8 @@ We maintain a verified timeline database of 4,500+ events, cross-reference multi
 - All claims can be independently verified
 - Corrections published promptly and transparently
 
+[How we know](/about/how-we-know/) explains, in plain terms, how our reporting establishes what it says. Every correction shown on an article is listed on our [corrections page](/corrections/).
+
 ## Editorial Policies
 
 We adhere to the [Society of Professional Journalists Code of Ethics](https://www.spj.org/spj-code-of-ethics/) and model our standards on ProPublica and ICIJ best practices.

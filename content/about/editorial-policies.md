@@ -6,6 +6,8 @@ title: "Editorial Policies"
 
 *Full version: [Download PDF](#) | Last updated: January 1, 2026*
 
+*The plain-language companion to these policies is [How we know](/about/how-we-know/). Corrections are logged on our [corrections page](/corrections/).*
+
 ---
 
 ## Core Principles

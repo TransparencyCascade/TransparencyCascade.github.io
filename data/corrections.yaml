@@ -1,0 +1,101 @@
+# Corrections log, rendered on /corrections/ by the corrections-log shortcode.
+#
+# List only corrections already shown on the article itself, in a labeled
+# note readers can see. A fix made without a note on the article doesn't go here.
+#
+# date:       when the correction was made (YYYY-MM-DD, or YYYY-MM when the
+#             note on the article gives only the month). Used for sorting.
+# date_label: the date as shown on the page.
+# title:      the article's current headline.
+# url:        the article.
+# published:  the article's publication date (YYYY-MM-DD).
+# was:        what the earlier version said.
+# now:        what changed.
+
+- date: "2026-11"
+  date_label: "November 2026"
+  title: "Border Patrol: A Criminal Organization Disguised as a Federal Agency"
+  url: "https://theramm.substack.com/p/border-patrol-a-criminal-organization"
+  published: "2026-02-17"
+  was: "Said Alex Pretti was shot outside a courthouse."
+  now: "He was shot near 26th Street and Nicollet Avenue."
+
+- date: "2026-11"
+  date_label: "November 2026"
+  title: "Three Jesuses, One Building"
+  url: "https://theramm.substack.com/p/three-jesuses-one-building"
+  published: "2026-05-19"
+  was: "Misstated the pastor's church, placed an interview quote in the sermon, and said the church displayed a flag as signage."
+  now: "The church and the source of the quote are corrected. The room was decorated by the building's owner."
+
+- date: "2026-11"
+  date_label: "November 2026"
+  title: "The White House Memelord and the Doctored Photo"
+  url: "https://theramm.substack.com/p/the-white-house-memelord-and-the"
+  published: "2026-01-24"
+  was: "Attributed a profane remark to Jonathan Ross's own recording and described his intent."
+  now: "Reporting attributes the remark to an agent. His intent is not in the public record."
+
+- date: "2026-11"
+  date_label: "November 2026"
+  title: "The Gamergate Army Gets Badges and Guns: How a 22-Year Pipeline Led to the Killing of Renee Good"
+  url: "https://theramm.substack.com/p/the-gamergate-army-gets-badges-and"
+  published: "2026-01-21"
+  was: "Said the agent who shot Renee Good was recruited through DHS's 2025 campaign."
+  now: "He is an 18-year federal law-enforcement veteran."
+
+- date: "2026-11"
+  date_label: "November 2026"
+  title: "Noem's Podium \"One of Ours, All of Yours:\" The ideology of Collective Punishment"
+  url: "https://theramm.substack.com/p/noems-podium-one-of-ours-all-of-yours"
+  published: "2026-01-19"
+  was: "Attributed a quotation to historian Kelly Lytle Hernández."
+  now: "The words are Greg Grandin's, from The Intercept (2019)."
+
+- date: "2026-11"
+  date_label: "November 2026"
+  title: "Renee Good's Last Words: \"I'm Not Mad at You\""
+  url: "https://theramm.substack.com/p/renee-goods-last-words-im-not-mad"
+  published: "2026-01-16"
+  was: "Described the agent who shot Renee Good as a product of online radicalization and attributed an \"I don't care\" remark to him."
+  now: "He is an 18-year federal law-enforcement veteran. His motive is not in the public record, and reporting attributes the remark to an agent at the scene."
+
+- date: "2026-11"
+  date_label: "November 2026"
+  title: "Stephen Miller Demanded 3,000 Arrests a Day: The Machinery Behind the Shooting"
+  url: "https://theramm.substack.com/p/stephen-miller-screamed-quantity"
+  published: "2026-01-13"
+  was: "Said, including in the headline, that Stephen Miller demanded \"quantity over quality\" at a May 2025 meeting."
+  now: "No account of that meeting has him saying it. The phrase was an ICE insider's, quoted by the New York Post. The headline was changed."
+
+- date: "2026-11"
+  date_label: "November 2026"
+  title: "Stephen Miller Demanded 3,000 Arrests a Day: The Machinery Behind the Shooting"
+  url: "https://theramm.substack.com/p/stephen-miller-screamed-quantity"
+  published: "2026-01-13"
+  was: "Said the agent who shot Renee Good was recruited through the 2025 pipeline."
+  now: "He is an 18-year veteran of federal law enforcement. His motive is not in the public record."
+
+- date: "2026-10-19"
+  date_label: "October 2026"
+  title: "The Surveillance Started Before the Killings"
+  url: "https://theramm.transparencycascade.org/p/the-surveillance-started-before-the"
+  published: "2026-08-26"
+  was: "Attributed all of the church surveillance and the administrative summonses to Operation Puppet Master."
+  now: "Most of the church work and the summonses were filed under Project Whipple Shield."
+
+- date: "2026-08-24"
+  date_label: "August 24, 2026"
+  title: "A Federal Agent investigated the Collection Basket at Zion Lutheran in Ann Arbor"
+  url: "https://theramm.transparencycascade.org/p/a-federal-agent-investigated-the"
+  published: "2026-08-21"
+  was: "Said a presenter the agent recognized \"has not been charged with anything.\""
+  now: "He was indicted in June 2026, before the piece published."
+
+- date: "2026-06-25"
+  date_label: "June 25, 2026"
+  title: "Make Yourself Expensive: A Field Guide to Shrinking Your Data Footprint"
+  url: "https://theramm.transparencycascade.org/p/make-yourself-expensive-a-field-guide"
+  published: "2026-06-24"
+  was: "Recommended Permission Slip as the free Consumer Reports opt-out app."
+  now: "Consumer Reports handed Permission Slip to DeleteMe, a paid removal service, and the app now upsells a paid tier. The guide points to the free route by hand instead."
