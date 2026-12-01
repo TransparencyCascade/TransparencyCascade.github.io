@@ -3,6 +3,13 @@ languageCode = "en-us"
 title = "Transparency Cascade Press"
 
 [params]
+# Feed items whose title matches any of these regexps are never shown:
+# raw release tags and site-maintenance posts.
+  feedExclude = [
+    '^pin-',
+    '^Book page for ',
+    '(?i)^(site|website) (update|maintenance)',
+  ]
   description = "Independent investigative journalism documenting institutional capture, corruption, and threats to democratic accountability"
   author = "Mark Ramm"
   newsletter = "https://theramm.substack.com"

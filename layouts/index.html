@@ -8,12 +8,11 @@
         <div class="home-intro">
             <img src="/img/wordmark-white.png" alt="Transparency Cascade Press" class="home-wordmark">
             <h1 class="home-h1">Tracing the money, naming the actors, connecting the patterns</h1>
-            <p class="home-lede">Transparency Cascade Press documents institutional capture from court dockets, contracts, filings and agency reports. The work comes out four ways: reporting, data projects, open-source software and a book.</p>
+            <p class="home-lede">Transparency Cascade Press documents institutional capture from court dockets, contracts, filings and agency reports. The work comes out three ways: reporting, data projects and open-source software.</p>
             <ul class="home-kinds">
                 <li><a href="#reporting"><span class="mark mark-reporting" aria-hidden="true"></span>Reporting</a></li>
                 <li><a href="#data"><span class="mark mark-data" aria-hidden="true"></span>Data</a></li>
                 <li><a href="#software"><span class="mark mark-software" aria-hidden="true"></span>Software</a></li>
-                <li><a href="#book"><span class="mark mark-book" aria-hidden="true"></span>Book</a></li>
             </ul>
         </div>
         {{ partial "feeds/chronology.html" $s }}
@@ -49,7 +48,7 @@
             </div>
             <div>
                 <h3 class="feed-head">New on the timeline</h3>
-                {{ partial "feeds/list.html" (dict "feed" $s.captureCascade "limit" 3 "label" "capturecascade.org") }}
+                {{ partial "feeds/list.html" (dict "feed" $s.captureCascade "limit" 2 "label" "capturecascade.org") }}
             </div>
         </div>
     </section>
@@ -70,29 +69,6 @@
                 <h3 class="feed-head">evidence-search releases</h3>
                 {{ partial "feeds/list.html" (dict "feed" $s.evidenceSearch "limit" 2 "label" "evidence-search releases on GitHub") }}
             </div>
-        </div>
-    </section>
-
-    <section class="stratum" id="book" aria-labelledby="book-title">
-        {{- $book := site.GetPage "/books/the-garage-is-everywhere" }}
-        <div class="stratum-about">
-            <h2 class="stratum-kind" id="book-title"><span class="mark mark-book" aria-hidden="true"></span>Book</h2>
-            <p class="stratum-name"><cite>The Garage Is Everywhere</cite></p>
-            {{- with $book }}{{ with .Params.subtitle }}<p class="stratum-line">{{ . }}. By Mark Ramm.</p>{{ end }}{{ end }}
-            <p class="stratum-links"><a href="/books/the-garage-is-everywhere/">About the book</a></p>
-        </div>
-        <div class="stratum-feed">
-            {{- with $book }}
-            <p class="stratum-excerpt">{{ .Summary | plainify | htmlUnescape | truncate 300 }}</p>
-            {{- with .Pages.ByTitle }}
-            <h3 class="feed-head">Notes, dockets and corrections</h3>
-            <ul class="feed feed-plain">
-                {{- range . }}
-                <li class="feed-item"><a class="feed-title" href="{{ .RelPermalink }}">{{ .Title }}</a></li>
-                {{- end }}
-            </ul>
-            {{- end }}
-            {{- end }}
         </div>
     </section>
 

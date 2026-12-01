@@ -4,7 +4,7 @@
   Input (dict):
     url     feed URL
     format  "rss" | "atom" | "json-top" (The RAMM archive API)
-    kind    "reporting" | "data" | "software" | "book"
+    kind    "reporting" | "data" | "software"
     source  display name of the source, e.g. "The RAMM"
     home    the source's own page, used for the fallback link
     limit   maximum items returned (default 10)
@@ -104,8 +104,13 @@
       {{- with try (time.AsTime .) }}{{ with .Value }}{{ $date = . }}{{ $unix = .Unix }}{{ end }}{{ end -}}
     {{- end -}}
 
+    {{- /* Housekeeping and raw tags: titles matching a regexp in
+           params.feedExclude (config.toml) are not shown anywhere. */ -}}
+    {{- $skip := false -}}
+    {{- range site.Params.feedExclude }}{{ if findRE . $title 1 }}{{ $skip = true }}{{ end }}{{ end -}}
+
     {{- /* Only http(s) links and titled items get through. */ -}}
-    {{- if and $title (or (hasPrefix $url "https://") (hasPrefix $url "http://")) -}}
+    {{- if and $title (not $skip) (or (hasPrefix $url "https://") (hasPrefix $url "http://")) -}}
       {{- $items = $items | append (dict
             "title" $title
             "url" $url
