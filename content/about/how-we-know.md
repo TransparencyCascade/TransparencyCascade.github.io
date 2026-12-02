@@ -33,7 +33,7 @@ Where the record stops, the claim stops. When we don't know something, we say "w
 
 Some claims are about absence: no contract on file, no disclosure filed, no record of a meeting. Searching once and finding nothing doesn't prove a record doesn't exist. Before we say something isn't there, we search the places it would be, and we say which places those were. A source that was down or blocked us is not evidence of absence, and we don't report it as one.
 
-We built [evidence-search](https://github.com/markramm/evidence-search), an open-source research tool, partly for this. It searches public-records sources and keeps three results apart: a record found; a verified absence, where the source answered and the record isn't there; and a source that couldn't be checked.
+We built an open-source research tool partly for this. The current one is [Proviso](https://github.com/pyrite-wiki/proviso), which succeeds our earlier tool, evidence-search. It searches public-records sources and keeps three results apart: a record found; a verified absence, where the source answered and the record isn't there; and a source that couldn't be checked.
 
 One of our [corrections](/corrections/) came from getting this wrong. We searched a court filing that would never have listed the name, found nothing, and wrote that a man had not been charged. He had been indicted two months earlier.
 

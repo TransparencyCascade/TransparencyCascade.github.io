@@ -66,7 +66,7 @@
             <li class="stack-joint">built and checked with</li>
             <li class="stack-row">
                 <span class="stack-kind"><span class="mark mark-software" aria-hidden="true"></span>tools</span>
-                <a class="stack-name" href="#tools">Pyrite and evidence-search</a>
+                <a class="stack-name" href="#tools">Pyrite and Proviso</a>
                 <span class="stack-role">Open-source software that keeps the record and searches public-records sources.</span>
             </li>
         </ol>
@@ -130,9 +130,9 @@
                 {{ partial "feeds/list.html" (dict "feed" $s.pyrite "limit" 2 "summary" true "class" "feed-compact feed-releases" "label" "Pyrite releases on GitHub") }}
             </div>
             <div class="project">
-                <h3 class="project-name"><a href="https://github.com/markramm/evidence-search">evidence-search</a></h3>
+                <h3 class="project-name"><a href="https://github.com/pyrite-wiki/proviso">Proviso</a></h3>
                 <p class="project-line">Searches public-records sources and reports when a record is verifiably absent.</p>
-                {{ partial "feeds/list.html" (dict "feed" $s.evidenceSearch "limit" 2 "summary" true "class" "feed-compact feed-releases" "label" "evidence-search on GitHub" "empty" "No named releases yet. Development is in the open on GitHub:") }}
+                {{ partial "feeds/list.html" (dict "feed" $s.proviso "limit" 2 "summary" true "class" "feed-compact feed-releases" "label" "Proviso releases on GitHub" "empty" "No named releases yet. Development is in the open on GitHub:") }}
             </div>
         </div>
     </section>

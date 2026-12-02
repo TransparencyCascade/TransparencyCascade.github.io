@@ -56,4 +56,4 @@ title = "Transparency Cascade Press"
   # order; /blog/index.xml is the site's own dated updates feed.
   detentionPipeline = "https://detention-pipeline.transparencycascade.org/blog/index.xml"
   pyrite = "https://github.com/pyrite-wiki/pyrite/releases.atom"
-  evidenceSearch = "https://github.com/markramm/evidence-search/releases.atom"
+  proviso = "https://github.com/pyrite-wiki/proviso/releases.atom"
