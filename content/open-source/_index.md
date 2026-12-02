@@ -1,6 +1,6 @@
 ---
 title: "Open Source"
-description: "The research tools Transparency Cascade Press has released as open source: Pyrite and evidence-search."
+description: "The research tools Transparency Cascade Press has released as open source: Pyrite and Proviso."
 date: 2026-12-01
 lastmod: 2026-12-01
 ---
@@ -20,11 +20,11 @@ A Pyrite knowledge base is a folder of Markdown files with YAML front matter, ke
 - Site: [pyrite.wiki](https://pyrite.wiki)
 - Code: [github.com/pyrite-wiki/pyrite](https://github.com/pyrite-wiki/pyrite)
 
-## evidence-search
+## Proviso
 
-**A federated public-records research client with typed outcomes.**
+**Verifiable primary-record search, verbatim extraction, and typed outcomes.**
 
-evidence-search queries federal, court, regulatory, financial, scholarly and local open-data sources, and every search returns one of five typed outcomes instead of a bare list of results:
+Proviso queries federal, court, regulatory, financial, scholarly and local open-data sources, and every search returns one of five typed outcomes instead of a bare list of results:
 
 - **Hit**: results found.
 - **Verified absence**: the right source, searched the right way, with every engine answering, and the record is not there. A negative that can be published, with the exact queries that produced it.
@@ -35,4 +35,7 @@ evidence-search queries federal, court, regulatory, financial, scholarly and loc
 An empty list cannot tell "we looked properly and it isn't there" from "the door was shut." If any engine was rate-limited or failed, the tool will not report a verified absence.
 
 - License: Apache 2.0.
-- Code: [github.com/markramm/evidence-search](https://github.com/markramm/evidence-search)
+- Status: alpha. The latest release is [v0.1.0a2](https://github.com/pyrite-wiki/proviso/releases/tag/v0.1.0a2), a pre-release.
+- Code: [github.com/pyrite-wiki/proviso](https://github.com/pyrite-wiki/proviso)
+
+Proviso succeeds evidence-search, which it replaces; existing users can switch with the [compatibility notes](https://github.com/pyrite-wiki/proviso/blob/main/docs/coming-from-evidence-search.md) in its docs.

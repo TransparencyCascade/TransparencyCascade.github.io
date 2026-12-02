@@ -25,4 +25,10 @@ pyrite:
     The index now matches the files on disk. Its health check lists the files
     it cannot read and the index rows no file holds.
 
+proviso:
+  v0.1.0a2: >-
+    Proviso works with an existing evidence-search store and reads the old
+    names, with a warning. A private friction log records where the tool
+    got in the way.
+
 evidence-search: {}
