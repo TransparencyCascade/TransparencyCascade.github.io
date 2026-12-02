@@ -1,0 +1,20 @@
+{{- /* The corrections log: data/corrections.yaml, newest first. */ -}}
+{{- $items := hugo.Data.corrections | default slice -}}
+{{- if $items }}
+<ol class="corrections-log">
+    {{- range sort $items "date" "desc" }}
+    <li class="correction">
+        <p class="correction-meta"><span class="correction-date">{{ .date_label }}</span>{{ with .published }} <span class="correction-published">· article published {{ time.Format "January 2, 2006" . }}</span>{{ end }}</p>
+        <h3 class="correction-title"><a href="{{ .url }}">{{ .title }}</a></h3>
+        <dl class="correction-body">
+            <dt>What was wrong</dt>
+            <dd>{{ .was }}</dd>
+            <dt>What changed</dt>
+            <dd>{{ .now }}</dd>
+        </dl>
+    </li>
+    {{- end }}
+</ol>
+{{- else }}
+<p class="corrections-empty">No corrections have been logged yet.</p>
+{{- end }}

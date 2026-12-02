@@ -1502,3 +1502,49 @@ a:focus-visible,
     .home-about-grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
     .home-contact { border-left: none; padding-left: 0; border-top: 1px solid var(--color-border); padding-top: 2rem; }
 }
+
+/* Link under the homepage stack */
+.stack-more { margin: 1rem 0 0; }
+
+/* Corrections log (/corrections/) */
+.corrections-log { list-style: none; padding: 0; margin: 0 0 2rem; }
+.correction {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--color-border);
+    margin: 0;
+}
+.correction:first-child { border-top: 1px solid var(--color-border); }
+.correction-meta {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    margin: 0 0 0.35rem;
+    color: var(--color-text-secondary);
+}
+.correction-date { color: var(--color-text); }
+.correction-published { color: var(--color-text-dim); }
+.correction-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.25;
+    margin: 0 0 0.75rem;
+}
+.correction-title a { color: var(--color-text); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.25em; }
+.correction-title a:hover { color: var(--color-accent-hover); }
+.correction-body {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: 0.4rem 1.25rem;
+    margin: 0;
+}
+.correction-body dt {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    padding-top: 0.15rem;
+}
+.correction-body dd { margin: 0; color: var(--color-text); font-size: 0.95rem; line-height: 1.55; }
+.corrections-empty { color: var(--color-text-secondary); font-style: italic; }
+@media (max-width: 640px) {
+    .correction-body { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+    .correction-body dd { margin-bottom: 0.6rem; }
+}
