@@ -341,7 +341,7 @@ function renderVideo(){
   const med = ds.length ? (ds.length%2 ? ds[(ds.length-1)/2] : (ds[ds.length/2-1]+ds[ds.length/2])/2) : null;
   const withVid = base.filter(r=>r.vid.items.length).length;
   $('vtally').textContent = base.length
-    ? `Video is known in ${withVid} of ${base.length} shootings by ${agName()}. It contests a specific official claim in ${cont.length}${med!==null?`, and the first contesting video came out a median of ${med} days after the shooting`:''}. No federal agency released any of it on its own.`
+    ? `Video is known in ${withVid} of ${base.length} shootings by ${agName()}. It contests a specific official claim in ${cont.length}${ds.length?`; in at least ${ds.filter(d=>d<=4).length} of the ${ds.length} with a release date, it came out within four days`:''}. No federal agency released any of it on its own.`
     : `No shootings by ${agName()} in this set.`;
   const rows = pub.slice().sort((a,b)=>(+a.vid.days)-(+b.vid.days)).map(r => {
     const d = +r.vid.days;
