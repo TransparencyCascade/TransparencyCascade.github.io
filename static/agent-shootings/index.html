@@ -7,7 +7,7 @@
 <title>Shots Fired by Immigration Agents</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0}
@@ -18,6 +18,7 @@ body{margin:0}
   --ground:#E8ECEC; --ink:#23306B; --graphite:#5B6168; --stamp:#A8231C; --hair:rgba(35,48,107,.28); --paper:#F3F5F5;
   --narrow:"Archivo Narrow","Arial Narrow","Roboto Condensed",sans-serif;
   --type:"Courier Prime","Courier New",Courier,monospace;
+  --serif:"Source Serif 4","Source Serif Pro",Georgia,serif;
   color-scheme:light;
 }
 body{background:var(--ground);color:var(--ink);font-family:var(--type);font-size:16px;line-height:1.55}
@@ -28,19 +29,30 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 .file{color:var(--graphite);font-size:.95rem}
 .file em{font-style:italic}
 h1{font-family:var(--narrow);font-weight:600;letter-spacing:-.01em;font-size:clamp(2.4rem,7vw,4.6rem);line-height:.98;margin:.6rem 0 1rem;text-wrap:balance;max-width:16ch}
-.deck{max-width:60ch;margin:0}
+.deck{max-width:62ch;margin:0;font-family:var(--serif);font-size:1.12rem;line-height:1.6}
+.deck+.deck{margin-top:.8rem}
+blockquote,.contest,.why,.coverage,.kv span,.rec>p.note,.lead p{font-family:var(--serif)}
+.lead p.file,.lead p.src{font-family:var(--type)}
+.lead .who{font-family:var(--narrow);font-weight:600;font-size:clamp(1.5rem,3.4vw,2rem);line-height:1.05;margin:0;padding-right:9.5rem}
+@media (max-width:700px){.lead .who{padding-right:0}.lead .verdict{position:static;justify-self:start}}
+@media (max-width:640px){.controls{position:static}}
+blockquote{font-size:1.02rem;line-height:1.55}
 header{position:relative}
 .stamp{position:absolute;right:0;top:.4rem;border:4px solid var(--stamp);color:var(--stamp);font-family:var(--narrow);font-weight:700;font-size:1.05rem;letter-spacing:.02em;padding:.35rem .7rem;transform:rotate(-2deg);white-space:nowrap}
 @media (max-width:640px){.stamp{position:static;display:inline-block;margin-bottom:.5rem}}
-.controls{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:baseline;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding-block:.9rem}
+.controls{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ground);display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:baseline;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding-block:.9rem}
 .controls span{color:var(--graphite)}
+.jump{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.9rem;width:100%}
+.jump a{color:var(--graphite)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ground)}
 .chip{font:inherit;color:var(--ink);background:none;border:1px solid var(--hair);padding:.25rem .65rem;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
 .chip:hover{border-color:var(--ink)}
 .rec{display:grid;gap:1rem}
 .rec h2{font-family:var(--narrow);font-weight:600;font-size:clamp(1.6rem,3.6vw,2.2rem);line-height:1.05;margin:0;letter-spacing:-.01em;text-wrap:balance}
 .counts p,.rec>p{margin:0;max-width:64ch}
-.kv{display:grid;grid-template-columns:max-content 1fr;gap:.2rem 1rem;color:var(--graphite);font-size:.92rem;max-width:64ch}
+.kv{display:grid;grid-template-columns:minmax(6.5rem,9rem) minmax(0,1fr);gap:.5rem 1.2rem;color:var(--graphite);font-size:.98rem;line-height:1.5;max-width:74ch}
+@media (max-width:560px){.kv{grid-template-columns:1fr;gap:.15rem}.kv span{margin-bottom:.5rem}}
 .kv b{color:var(--ink);font-weight:700}
 .plot{overflow-x:auto}
 .row{display:grid;grid-template-columns:3.2rem 2.4rem 1fr;align-items:baseline;gap:.6rem;white-space:nowrap}
@@ -62,6 +74,8 @@ th{font-weight:700;color:var(--graphite);border-bottom:1px solid var(--ink)}
 td.num{text-align:right}
 .tabs{display:flex;flex-wrap:wrap;gap:.6rem}
 .empty{color:var(--graphite);padding:1rem .7rem}
+.site{margin:0;font-size:.9rem;color:var(--graphite)}
+.site a{color:var(--graphite)}
 footer{border-top:1px solid var(--hair);padding-top:1rem;display:grid;gap:.8rem;font-size:.92rem}
 footer p{margin:0;max-width:66ch}
 footer ul{margin:0;padding-left:1.2rem;display:grid;gap:.3rem}
@@ -86,10 +100,15 @@ footer ul{margin:0;padding-left:1.2rem;display:grid;gap:.3rem}
 @media (max-width:700px){.verdict{position:static;justify-self:start}}
 .redact{background:var(--ink);color:var(--ground);font-size:.78em;padding:0 .35em;white-space:nowrap}
 .cases{display:grid;gap:2rem}
-.vrow{display:grid;grid-template-columns:minmax(9rem,15rem) 1fr;gap:.8rem;align-items:center;padding-block:.35rem;border-bottom:1px dashed var(--hair)}
+.lead{margin-top:1.6rem;border:1px solid var(--ink);background:var(--paper);padding:1.1rem 1.2rem;display:grid;gap:.8rem;position:relative;max-width:62rem}
+.lead .pair{gap:1.6rem}
+.lead blockquote{font-size:1.15rem}
+.lead .verdict{top:1rem;right:1rem}
+.vrow{display:grid;grid-template-columns:minmax(9rem,15rem) minmax(0,1fr);gap:.8rem;align-items:center;padding-block:.35rem;border-bottom:1px dashed var(--hair)}
 .vlab{font-family:var(--narrow);font-weight:600;font-size:1.05rem;line-height:1.15}
 .vsub{font-family:var(--type);font-weight:400;font-size:.8rem;color:var(--graphite)}
-.vrule{white-space:nowrap;letter-spacing:.05em}
+.vrule{white-space:nowrap;letter-spacing:.05em;overflow-x:auto;min-width:0}
+.vlab{min-width:0}
 @media (max-width:640px){.vrow{grid-template-columns:1fr}}
 .case .who{font-family:var(--narrow);font-weight:600;font-size:clamp(1.3rem,3vw,1.7rem);line-height:1.1;margin:0;padding-right:9.5rem}
 @media (max-width:700px){.case .who{padding-right:0}}
@@ -98,29 +117,33 @@ footer ul{margin:0;padding-left:1.2rem;display:grid;gap:.3rem}
 </head>
 <body>
 <div class="wrap">
+<p class="site"><a href="https://transparencycascade.org/">Transparency Cascade</a> <span aria-hidden="true">/</span> <a href="https://theramm.transparencycascade.org/">The RAMM</a></p>
 <header>
-  <p class="file">Shootings by immigration agents; ICE, Border Patrol and CBP officers; 2019 through November 2026</p>
+  <p class="file">Shootings by immigration agents; ICE, Border Patrol and CBP officers; 2013 through November 2026; updated Dec. 6, 2026</p>
   <h1 class="strike">When immigration agents shoot, the video now arrives before the answers</h1>
-  <p class="deck">Since January 2025, ICE and CBP agents have shot people in cities far from the border, often where bystanders and local police cameras were recording. Officials describe each shooting within hours. Video from bystanders, the people shot, news outlets and local police has since contested those first accounts in 11 shootings; federal agencies released none of it. Below, each first account sits next to what the record later showed. Further down, four public records count different things: count different things: a national database of people killed by police since 2013, CBP's own log of firearm use, a coalition's list of people killed, and a newsroom's list of shootings since March 2025. None counts every shooting, so they are shown side by side and never added together. Marks for 2025 and 2026 are struck in red.</p>
+  <p class="deck">Since January 2025, ICE and CBP agents have shot people in cities far from the border, often where bystanders and local police cameras were recording. Officials describe each shooting within hours. In 11 shootings, video from bystanders, the people shot, news outlets or local police has since contested those first accounts. Federal agencies released none of it.</p>
+  <p class="deck">This page sets each first account beside what the record later showed, then counts the shootings four ways.</p>
+  <div class="lead" id="lead"></div>
 </header>
 
-<nav class="controls" aria-label="Filter by agency">
+<nav class="controls" aria-label="Filter by agency and jump to a section">
   <span id="flabel">Agency</span>
   <div class="tabs" role="group" aria-labelledby="flabel" id="agency"></div>
+  <div class="jump"><a href="#v-h">Video</a><a href="#s-h">First account and the record</a><a href="#m-h">Counts</a><a href="#l-h">Every incident</a></div>
 </nav>
 
 <section class="rec" aria-labelledby="v-h">
   <p class="file">Video; 34 on-duty shootings by ICE or CBP agents, Jan. 2025 to Nov. 2, 2026, against agent killings 2013 to 2024</p>
-  <h2 id="v-h" class="strike">Who filmed it, and how long until it came out</h2>
+  <h2 id="v-h" class="strike" style="scroll-margin-top:7rem">Who filmed it, and how long until it came out</h2>
   <p class="tally" id="vtally"></p>
   <div class="plot" id="ruler" role="img"></div>
-  <p class="note">Each row is a shooting where public video contests a specific official claim. The ruler counts days from the shooting to the first contesting video: <span aria-hidden="true">.</span> is one day, <b>x</b> marks the release, &gt; means later than 60 days.</p>
-  <div class="kv"><b>Before 2025</b><span>In 49 agent killings from 2013 to 2024, we found video for 3, all CBP body-camera releases in 2023, 30 to 35 days later. None contested CBP’s account. Those years were searched less closely, so this is a minimum.</span><b>Cameras</b><span id="vcam"></span><b>What this does not show</b><span>Whether filming prevents shootings. No one counts the encounters that were filmed and ended without one.</span></div>
+  <p class="note">Each row is a shooting where public video contests a specific official claim. The ruler counts days from the shooting to the first contesting video. Each <span aria-hidden="true">.</span> is one day for the first 30 days; after the <span aria-hidden="true">|</span>, each <span aria-hidden="true">:</span> is 15 days, out to a year. <b>x</b> marks the release.</p>
+  <div class="kv"><b>Before 2025</b><span>In 49 agent killings from 2013 to 2024, we found video for 3, all CBP body-camera releases in 2023, 30 to 35 days later. None contested CBP’s account. Those years were searched less closely, so this is a minimum.</span><b>Cameras</b><span id="vcam"></span><b>Accountability</b><span>In one case, the shooting of Julio Sosa-Celis, who survived, a county prosecutor charged the agent with assault and DHS said two agents had been untruthful. No record says video drove either step, and the case is unresolved. No agent has been charged in any of the killings, and no agency has changed policy because of video.</span><b>What this does not show</b><span>Whether filming prevents shootings. No one counts the encounters that were filmed and ended without one.</span></div>
 </section>
 
 <section class="rec" aria-labelledby="s-h">
   <p class="file">The first official account and the later record; 34 on-duty shootings by ICE or CBP agents, Jan. 2025 to Nov. 2, 2026</p>
-  <h2 id="s-h" class="strike">What officials said first, set against what came out later</h2>
+  <h2 id="s-h" class="strike" style="scroll-margin-top:7rem">What officials said first, set against what came out later</h2>
   <p class="tally" id="tally"></p>
   <div class="kv"><b>First account</b><span>The earliest public statement from DHS, ICE, CBP or another official source we could find, quoted.</span><b>The record</b><span>What a court filing, charging decision, video, police report or the government's own later report showed.</span><b>Verdict</b><span>Contradicted only when a primary record says otherwise. Unresolved means no record has settled it yet.</span></div>
   <div class="tabs" role="group" aria-label="Filter by verdict" id="calls"></div>
@@ -128,9 +151,10 @@ footer ul{margin:0;padding-left:1.2rem;display:grid;gap:.3rem}
   <p class="note">People are named where the public record names them: family, police, medical examiners or the coalition’s list. A name is withheld where the only source naming the person is the agency accusing them or a charging document. Some first accounts were read only as quoted by news outlets, and that is marked. Outlet counts come from a news search and are a minimum.</p>
 </section>
 
+<p class="note" style="margin:0">The four count records below measure different things, and none counts every shooting, so they are shown side by side and never added together. Marks for 2025 and 2026 are struck in red.</p>
 <section class="rec" aria-labelledby="m-h">
   <p class="file">Record 1; Mapping Police Violence, people killed by police, 2013 through Nov. 22, 2026</p>
-  <h2 id="m-h" class="strike">Thirteen years of killings, one method</h2>
+  <h2 id="m-h" class="strike" style="scroll-margin-top:7rem">Thirteen years of killings, one method</h2>
   <div class="kv"><b>Counts</b><span>People killed where an immigration agency is named among the agencies responsible, by the first one named. Mostly gunshots; also vehicles, restraint and Tasers.</span><b>Misses</b><span>Everyone who was shot and lived. Joint operations with local police count here even if a local officer fired.</span></div>
   <div class="plot" id="plotM" role="img"></div>
   <p class="note" id="noteM"></p>
@@ -162,7 +186,7 @@ footer ul{margin:0;padding-left:1.2rem;display:grid;gap:.3rem}
 
 <section class="rec" aria-labelledby="l-h">
   <p class="file">The incidents behind the counts</p>
-  <h2 id="l-h" class="strike">Every incident, with its source</h2>
+  <h2 id="l-h" class="strike" style="scroll-margin-top:7rem">Every incident, with its source</h2>
   <div class="tabs" role="group" aria-label="Choose a list" id="lists"></div>
   <div class="ledger" id="ledger"></div>
 </section>
@@ -297,6 +321,17 @@ function renderCases(){
 }
 
 
+function renderLead(){
+  const r = DATA.acc.find(x => x.who === 'Alex Pretti'); if (!r) return;
+  $('lead').innerHTML = `<p class="file">${esc(r.d)}; Minneapolis; Border Patrol and CBP officers; killed; U.S. citizen</p>
+    <h3 class="who strike">${esc(r.who)}</h3>
+    <span class="verdict red">Contradicted</span>
+    <div class="pair">
+      <div><h3>What DHS posted that morning</h3><blockquote>${redact(r.fq)}</blockquote><p class="src">${redact(r.fs)}${r.fu?'. '+link(r.fu,'Source'):''}</p></div>
+      <div><h3>What CBP later told Congress, from bodycam</h3><blockquote>${redact(r.lq)}</blockquote><p class="src">${redact(r.lk)}${r.lu?'. '+link(r.lu,'Source'):''}</p></div>
+    </div>
+    <p class="why">${redact(r.why)}</p>`;
+}
 function renderVideo(){
   const base = pick(DATA.acc);
   const cont = base.filter(r=>r.vid.cont);
@@ -308,8 +343,10 @@ function renderVideo(){
     ? `Video is known in ${withVid} of ${base.length} shootings by ${agName()}. It contests a specific official claim in ${cont.length}${med!==null?`, and the first contesting video came out a median of ${med} days after the shooting`:''}. Federal agencies released none of it.`
     : `No shootings by ${agName()} in this set.`;
   const rows = pub.slice().sort((a,b)=>(+a.vid.days)-(+b.vid.days)).map(r => {
-    const d = +r.vid.days, span = 60;
-    const ruler = d > span ? '.'.repeat(span) + '>' : '.'.repeat(d) + '<span class="x">x</span>' + '.'.repeat(span-d);
+    const d = +r.vid.days;
+    const pos = d <= 30 ? d : 31 + Math.ceil((d-30)/15);
+    let ruler = '';
+    for (let i=0;i<=54;i++){ const ch = i===31 ? '|' : (i<31 ? '.' : ':'); ruler += i===pos ? '<span class="x">x</span>' : ch; }
     const who = r.who || r.loc.split(',')[0];
     return `<div class="vrow"><span class="vlab">${esc(who)}<br><span class="vsub">${esc(r.d)}; ${esc(d)} ${d===1?'day':'days'}; ${esc(r.vid.kind)}</span></span><span class="g vrule" aria-hidden="true">${ruler}</span></div>`;
   }).join('');
@@ -367,6 +404,7 @@ chips($('agency'), AG, k => { agency = k; try { localStorage.setItem('shots-agen
 chips($('lists'), LISTS, k => { list = k; renderLedger(); });
 chips($('calls'), CALLS, k => { callF = k; renderCases(); });
 render();
+renderLead();
 </script>
 
 </body>
