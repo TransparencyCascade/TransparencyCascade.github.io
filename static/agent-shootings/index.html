@@ -74,6 +74,7 @@ th{font-weight:700;color:var(--graphite);border-bottom:1px solid var(--ink)}
 td.num{text-align:right}
 .tabs{display:flex;flex-wrap:wrap;gap:.6rem}
 .empty{color:var(--graphite);padding:1rem .7rem}
+.correction{margin:0 0 1rem;font-family:var(--serif);font-size:.95rem;border-left:3px solid var(--stamp);padding-left:.8rem;max-width:70ch}
 .site{margin:0;font-size:.9rem;color:var(--graphite)}
 .site a{color:var(--graphite)}
 footer{border-top:1px solid var(--hair);padding-top:1rem;display:grid;gap:.8rem;font-size:.92rem}
@@ -117,11 +118,12 @@ footer ul{margin:0;padding-left:1.2rem;display:grid;gap:.3rem}
 </head>
 <body>
 <div class="wrap">
+<p class="correction"><b>Correction, December 6, 2026:</b> An earlier version of this page said no record tied DHS’s finding in the Sosa-Celis case to video. DHS said that finding came from a joint ICE and Justice Department review of video evidence.</p>
 <p class="site"><a href="https://transparencycascade.org/">Transparency Cascade</a> <span aria-hidden="true">/</span> <a href="https://theramm.transparencycascade.org/">The RAMM</a></p>
 <header>
   <p class="file">Shootings by immigration agents; ICE, Border Patrol and CBP officers; 2013 through November 2026; updated Dec. 6, 2026</p>
   <h1 class="strike">When immigration agents shoot, the video now arrives before the answers</h1>
-  <p class="deck">Since January 2025, ICE and CBP agents have shot people in cities far from the border, often where bystanders and local police cameras were recording. Officials describe each shooting within hours. In 11 shootings, video from bystanders, the people shot, news outlets or local police has since contested those first accounts. Federal agencies released none of it.</p>
+  <p class="deck">Since January 2025, ICE and CBP agents have shot people in cities far from the border, often where bystanders and local police cameras were recording. Officials describe each shooting within hours. In 11 shootings, video has since contested those first accounts. Most of it came from bystanders, the people shot, news outlets and local police; the rest came out through a court order, a state records request, or a family’s lawyer who has seen it. No federal agency released any of it on its own.</p>
   <p class="deck">This page sets each first account beside what the record later showed, then counts the shootings four ways.</p>
   <div class="lead" id="lead"></div>
 </header>
@@ -138,7 +140,7 @@ footer ul{margin:0;padding-left:1.2rem;display:grid;gap:.3rem}
   <p class="tally" id="vtally"></p>
   <div class="plot" id="ruler" role="img"></div>
   <p class="note">Each row is a shooting where public video contests a specific official claim. The ruler counts days from the shooting to the first contesting video. Each <span aria-hidden="true">.</span> is one day for the first 30 days; after the <span aria-hidden="true">|</span>, each <span aria-hidden="true">:</span> is 15 days, out to a year. <b>x</b> marks the release.</p>
-  <div class="kv"><b>Before 2025</b><span>In 49 agent killings from 2013 to 2024, we found video for 3, all CBP body-camera releases in 2023, 30 to 35 days later. None contested CBP’s account. Those years were searched less closely, so this is a minimum.</span><b>Cameras</b><span id="vcam"></span><b>Accountability</b><span>In one case, the shooting of Julio Sosa-Celis, who survived, a county prosecutor charged the agent with assault and DHS said two agents had been untruthful. No record says video drove either step, and the case is unresolved. No agent has been charged in any of the killings, and no agency has changed policy because of video.</span><b>What this does not show</b><span>Whether filming prevents shootings. No one counts the encounters that were filmed and ended without one.</span></div>
+  <div class="kv"><b>Before 2025</b><span>In 49 agent killings from 2013 to 2024, we found video for 3, all CBP body-camera releases in 2023, 30 to 35 days later. None contested CBP’s account. Those years were searched less closely, so this is a minimum.</span><b>Cameras</b><span id="vcam"></span><b>Accountability</b><span>In one case, the shooting of Julio Sosa-Celis, who survived, DHS said a joint ICE and Justice Department review of video evidence found that two officers’ sworn testimony appeared untruthful, and a county prosecutor later charged the agent with assault. No record ties the county charge or a later federal false-statement indictment to video, and the case is unresolved. No agent has been charged in any of the killings, and no agency has changed policy because of video.</span><b>What this does not show</b><span>Whether filming prevents shootings. No one counts the encounters that were filmed and ended without one.</span></div>
 </section>
 
 <section class="rec" aria-labelledby="s-h">
@@ -340,7 +342,7 @@ function renderVideo(){
   const med = ds.length ? (ds.length%2 ? ds[(ds.length-1)/2] : (ds[ds.length/2-1]+ds[ds.length/2])/2) : null;
   const withVid = base.filter(r=>r.vid.items.length).length;
   $('vtally').textContent = base.length
-    ? `Video is known in ${withVid} of ${base.length} shootings by ${agName()}. It contests a specific official claim in ${cont.length}${med!==null?`, and the first contesting video came out a median of ${med} days after the shooting`:''}. Federal agencies released none of it.`
+    ? `Video is known in ${withVid} of ${base.length} shootings by ${agName()}. It contests a specific official claim in ${cont.length}${med!==null?`, and the first contesting video came out a median of ${med} days after the shooting`:''}. No federal agency released any of it on its own.`
     : `No shootings by ${agName()} in this set.`;
   const rows = pub.slice().sort((a,b)=>(+a.vid.days)-(+b.vid.days)).map(r => {
     const d = +r.vid.days;
