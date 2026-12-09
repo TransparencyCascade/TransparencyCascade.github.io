@@ -122,7 +122,7 @@ footer ul{margin:0;padding-left:1.2rem;display:grid;gap:.3rem}
 <header>
   <p class="file">Shootings by immigration agents; ICE, Border Patrol and CBP officers; 2013 through November 2026; updated Dec. 6, 2026</p>
   <h1 class="strike">When immigration agents shoot, the video now arrives before the answers</h1>
-  <p class="deck">Since January 2025, ICE and CBP agents have shot people in cities far from the border, often where bystanders and local police cameras were recording. Officials usually put out their account the same day or the next. In 11 shootings, video has since contested those first accounts. Most of it came from bystanders, the people shot, news outlets and local police; the rest came out through a court order, a state records request, or a family’s lawyer who has seen it. No federal agency released any of it on its own.</p>
+  <p class="deck">Since January 2025, ICE and CBP agents have shot people in cities far from the border, often where bystanders and local police cameras were recording. Officials usually put out their account the same day or the next. In 10 shootings, public video has since contested those first accounts. Most of it came from bystanders, the people shot, news outlets and local police; the rest came out through a court order or a state records request. In an 11th, in Memphis, a family’s lawyer has described federal body camera footage that has not been released. No federal agency released any of it on its own.</p>
   <p class="deck">This page sets each first account beside what the record later showed, then counts the shootings four ways.</p>
   <div class="lead" id="lead"></div>
 </header>
@@ -335,13 +335,15 @@ function renderLead(){
 }
 function renderVideo(){
   const base = pick(DATA.acc);
-  const cont = base.filter(r=>r.vid.cont);
-  const pub = cont.filter(r=>r.vid.pub && r.vid.days!=='');
+  const contAll = base.filter(r=>r.vid.cont);
+  const cont = contAll.filter(r=>r.vid.pub);
+  const unrel = contAll.length - cont.length;
+  const pub = cont.filter(r=>r.vid.days!=='');
   const ds = pub.map(r=>+r.vid.days).sort((a,b)=>a-b);
   const med = ds.length ? (ds.length%2 ? ds[(ds.length-1)/2] : (ds[ds.length/2-1]+ds[ds.length/2])/2) : null;
   const withVid = base.filter(r=>r.vid.items.length).length;
   $('vtally').textContent = base.length
-    ? `Video is known in ${withVid} of ${base.length} shootings by ${agName()}. It contests a specific official claim in ${cont.length}${ds.length?`; in at least ${ds.filter(d=>d<=4).length} of the ${ds.length} with a release date, it came out within four days`:''}. No federal agency released any of it on its own.`
+    ? `Video is known in ${withVid} of ${base.length} shootings by ${agName()}. Public video contests a specific official claim in ${cont.length}${unrel?`, and video that has not been released is described as contesting it in ${unrel} more`:''}${ds.length?`; in at least ${ds.filter(d=>d<=4).length} of the ${ds.length} with a release date, it came out within four days`:''}. No federal agency released any of it on its own.`
     : `No shootings by ${agName()} in this set.`;
   const rows = pub.slice().sort((a,b)=>(+a.vid.days)-(+b.vid.days)).map(r => {
     const d = +r.vid.days;
