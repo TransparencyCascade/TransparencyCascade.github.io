@@ -12,6 +12,14 @@
 # was:        what the earlier version said.
 # now:        what changed.
 
+- date: "2026-12-11"
+  date_label: "December 11, 2026"
+  title: "The Lutnick System"
+  url: "https://theramm.substack.com/p/the-lutnick-system"
+  published: "2026-04-10"
+  was: "Said the Supreme Court ruled 6-3 on Feb. 20, 2026 that Trump's sweeping tariffs were unconstitutional."
+  now: "The Court ruled 6-3 that the International Emergency Economic Powers Act does not authorize the President to impose tariffs. Its reasoning started from the Constitution's grant of the tariff power to Congress, but it struck the tariffs down for exceeding the statute, not for violating the Constitution."
+
 - date: "2026-11"
   date_label: "November 2026"
   title: "Border Patrol: A Criminal Organization Disguised as a Federal Agency"
