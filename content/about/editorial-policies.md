@@ -66,7 +66,7 @@ Before publishing any story that portrays an individual or organization in a neg
 
 We correct errors promptly, fully, and transparently.
 
-- **Corrections** fix an error of fact: a wrong fact, name, date, number, quotation or attribution. Every correction of fact carries a labeled, dated note at the top of the article saying what the earlier version said and what is true, and is listed on our [corrections page](/corrections/).
+- **Corrections** fix an error of fact: a wrong fact, name, date, number, quotation or attribution. Every correction of fact carries a labeled, dated note at the end of the article saying what the earlier version said and what is true, and is listed on our [corrections page](/corrections/).
 - **Clarifications** explain additional context where the original was accurate but could mislead.
 - **Updates** note significant new information that came out after publication.
 - Fixes to spelling, grammar, style or formatting that do not change a fact are made without a note.
