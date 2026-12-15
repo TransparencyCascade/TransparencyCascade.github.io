@@ -126,6 +126,15 @@
       {{- $summary = $summary | truncate 180 -}}
     {{- end -}}
     {{- $url = $url | default "" | strings.TrimSpace -}}
+    {{- /* A dated update title ("Pipeline Update: October 15, 2026") repeats
+           the date shown above it: use the summary's first sentence instead,
+           or the title without its date when there is no summary. */ -}}
+    {{- $datedTitle := `^(.+?):\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+[0-9]{1,2},\s+[0-9]{4}$` -}}
+    {{- if and (eq $cfg.kind "data") (findRE $datedTitle $title 1) -}}
+      {{- $short := replaceRE $datedTitle "$1" $title -}}
+      {{- with findRE `^.*?[.!?](?:\s|$)` $summary 1 }}{{ $short = index . 0 | strings.TrimSpace | truncate 120 }}{{ end -}}
+      {{- $title = $short -}}
+    {{- end -}}
     {{- /* A bare release tag ("v0.26.4") reads better with its project name. */ -}}
     {{- if findRE `^v?[0-9]+\.[0-9]+` $title 1 }}{{ $title = printf "%s %s" $cfg.source $title }}{{ end -}}
 

@@ -86,7 +86,6 @@
             {{- range .items }}
             <li class="top-item">
                 <a class="top-link" href="{{ .url }}">{{ .title }}</a>
-                {{- with .summary }}<p class="top-sub">{{ . }}</p>{{ end }}
             </li>
             {{- end }}
         </ol>
@@ -101,7 +100,7 @@
 
     <section class="support-band" id="data" aria-labelledby="data-title">
         <div class="support-about">
-            <h2 class="support-title" id="data-title"><span class="mark mark-data" aria-hidden="true"></span>The data the reporting rests on</h2>
+            <h2 class="support-title" id="data-title">The data the reporting rests on</h2>
             <p class="support-line">Two public datasets, each entry with its sources.</p>
         </div>
         <div class="support-cols">
@@ -120,7 +119,7 @@
 
     <section class="support-band" id="tools" aria-labelledby="tools-title">
         <div class="support-about">
-            <h2 class="support-title" id="tools-title"><span class="mark mark-software" aria-hidden="true"></span>The tools that build and check it</h2>
+            <h2 class="support-title" id="tools-title">The tools that build and check it</h2>
             <p class="support-line">Open source, free for anyone to use. <a class="quiet-link" href="/open-source/">About the tools</a></p>
         </div>
         <div class="support-cols">
@@ -157,16 +156,6 @@
             </dl>
             <p class="contact-note">Encrypted communication available. Signal and SecureDrop details on request.</p>
         </div>
-    </div>
-</section>
-
-<section class="home-subscribe">
-    <div class="container home-subscribe-inner">
-        <div>
-            <h2 class="home-h2">Independent journalism depends on readers</h2>
-            <p>Subscribe to The RAMM for investigative journalism on institutional capture, the Epstein files, and democratic accountability.</p>
-        </div>
-        <a href="https://theramm.substack.com/subscribe" class="btn btn-primary">Subscribe</a>
     </div>
 </section>
 
