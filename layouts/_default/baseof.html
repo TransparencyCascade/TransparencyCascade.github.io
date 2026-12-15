@@ -26,12 +26,15 @@
                 <svg class="brand-icon" width="24" height="24" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="96" y="183" width="321" height="23"/><rect x="136" y="245" width="241" height="23"/><rect x="176" y="307" width="161" height="23"/></g></svg>
                 <span class="wordmark">Transparency Cascade Press</span>
             </a>
-            <nav class="site-nav">
-                <a href="https://theramm.substack.com">Read</a>
-                <a href="https://detention-pipeline.transparencycascade.org/">Pipeline</a>
-                <a href="https://capturecascade.org">Timeline</a>
-                <a href="/open-source/">Open Source</a>
-                <a href="/about/">About</a>
+            <nav class="site-nav" aria-label="Main">
+                <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-links" hidden>Menu</button>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="https://theramm.substack.com">Read</a></li>
+                    <li><a href="https://detention-pipeline.transparencycascade.org/">Pipeline</a></li>
+                    <li><a href="https://capturecascade.org">Timeline</a></li>
+                    <li><a href="/open-source/">Open Source</a></li>
+                    <li><a href="/about/">About</a></li>
+                </ul>
                 <a href="https://theramm.substack.com/subscribe" class="nav-cta">Subscribe</a>
             </nav>
         </div>
@@ -49,28 +52,39 @@
                     <p>Independent investigative journalism documenting institutional capture, corruption, and threats to democratic accountability.</p>
                 </div>
                 <div class="footer-col">
-                    <h4>Navigate</h4>
-                    <a href="https://theramm.substack.com">The RAMM</a>
-                    <a href="https://detention-pipeline.transparencycascade.org/">Detention Pipeline</a>
-                    <a href="https://capturecascade.org">Capture Cascade Timeline</a>
-                    <a href="/open-source/">Open Source</a>
-                    <a href="/about/">About</a>
-                    <a href="/about/editorial-policies/">Editorial Policies</a>
-                    <a href="/about/how-we-know/">How we know</a>
-                    <a href="/corrections/">Corrections</a>
-                </div>
-                <div class="footer-col">
                     <h4>Contact</h4>
                     <a href="mailto:tips@transparencycascade.org">Tips</a>
                     <a href="mailto:press@transparencycascade.org">Press</a>
                     <a href="mailto:contact@transparencycascade.org">General</a>
                 </div>
+                <div class="footer-col">
+                    <h4>Policies</h4>
+                    <a href="/about/editorial-policies/">Editorial Policies</a>
+                    <a href="/about/how-we-know/">How we know</a>
+                    <a href="/corrections/">Corrections</a>
+                </div>
             </div>
             <div class="footer-bottom">
                 <span>&copy; {{ now.Year }} Transparency Cascade Press, LLC</span>
-                <a href="/about/editorial-policies/">SPJ Code of Ethics adherent</a>
+                <a href="/about/editorial-policies/">Follows the SPJ Code of Ethics</a>
             </div>
         </div>
     </footer>
+    <script>
+    /* Small screens: the nav collapses behind a Menu button. Without
+       JavaScript the button stays hidden and every link shows. */
+    (function () {
+        var nav = document.querySelector('.site-nav');
+        var btn = nav && nav.querySelector('.nav-toggle');
+        if (!btn) return;
+        nav.classList.add('has-toggle');
+        btn.hidden = false;
+        function set(open) { btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+        btn.addEventListener('click', function () { set(btn.getAttribute('aria-expanded') !== 'true'); });
+        nav.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { set(false); btn.focus(); }
+        });
+    })();
+    </script>
 </body>
 </html>
