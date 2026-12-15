@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Books"
 description: "Books from Transparency Cascade Press, built from the public record with their full source notes online."
 date: 2026-12-01

@@ -5,7 +5,7 @@ byline: "Mark Ramm"
 description: "The Garage Is Everywhere: How Minneapolis Raised the Price of a Federal Siege, and What the Government Did Next. A book by Mark Ramm from Transparency Cascade Press."
 date: 2026-12-01
 lastmod: 2026-12-01
-draft: false
+draft: true
 book: true
 aliases:
   - /books/tgie/
