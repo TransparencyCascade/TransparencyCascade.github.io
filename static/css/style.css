@@ -1548,3 +1548,50 @@ a:focus-visible,
     .correction-body { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
     .correction-body dd { margin-bottom: 0.6rem; }
 }
+
+/* Oversight section (/oversight/): one page per official */
+.oversight-list { list-style: none; padding: 0; margin: 0 0 2rem; }
+.oversight-list-heading { font-family: var(--font-display); margin: 2rem 0 0.75rem; }
+.oversight-list-item {
+    display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; align-items: baseline;
+    padding: 0.9rem 0; border-bottom: 1px solid var(--color-border);
+}
+.oversight-list-item:first-child { border-top: 1px solid var(--color-border); }
+.oversight-list-name { font-family: var(--font-display); font-size: 1.25rem; color: var(--color-text); }
+.oversight-list-office, .oversight-list-date { font-family: var(--font-mono); font-size: 0.78rem; color: var(--color-text-secondary); }
+.oversight-empty { color: var(--color-text-secondary); font-style: italic; }
+.oversight-crumb, .oversight-office, .oversight-updated { font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-text-secondary); margin: 0.4rem 0 0; }
+.oversight-section { margin: 0 0 2.5rem; max-width: 62rem; }
+.oversight-section h2 { font-family: var(--font-display); font-size: 1.6rem; margin: 0 0 0.9rem; }
+.oversight-brief { margin: 0; padding-left: 1.25rem; line-height: 1.6; }
+.oversight-brief li { margin-bottom: 0.4rem; }
+.oversight-key { font-size: 0.8rem; color: var(--color-text-secondary); margin: 0 0 1rem; }
+.oversight-rows, .oversight-questions, .oversight-sources { list-style: none; padding: 0; margin: 0; }
+.oversight-sources { list-style: decimal; padding-left: 1.5rem; }
+.oversight-row {
+    display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.25rem 1.25rem;
+    padding: 0.9rem 0; border-bottom: 1px solid var(--color-border);
+}
+.oversight-row:first-child { border-top: 1px solid var(--color-border); }
+.oversight-row-body p { margin: 0 0 0.35rem; line-height: 1.55; }
+.oversight-source { font-size: 0.85rem; color: var(--color-text-secondary); }
+.oversight-date { font-family: var(--font-mono); font-size: 0.78rem; color: var(--color-text-secondary); }
+.oversight-label {
+    display: inline-block; align-self: start; font-family: var(--font-mono); font-size: 0.72rem;
+    text-transform: uppercase; letter-spacing: 0.06em; padding: 0.1rem 0.4rem;
+    border: 1px solid var(--color-border-accent); color: var(--color-text);
+}
+.oversight-label-record { border-color: var(--color-text); }
+.oversight-label-reported { border-style: dashed; }
+.oversight-label-inference { border-color: var(--color-accent); color: var(--color-accent-hover); }
+.oversight-questions li { padding: 0.9rem 0; border-bottom: 1px solid var(--color-border); }
+.oversight-questions li:first-child { border-top: 1px solid var(--color-border); }
+.oversight-q { margin: 0 0 0.5rem; font-weight: 500; line-height: 1.5; }
+.oversight-answer { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0.3rem 1.25rem; margin: 0; }
+.oversight-answer dt { font-size: 0.8rem; font-weight: 500; color: var(--color-text-secondary); }
+.oversight-answer dd { margin: 0; font-size: 0.95rem; line-height: 1.5; }
+.oversight-plain { margin: 0; padding-left: 1.25rem; line-height: 1.6; }
+.oversight-footer { font-size: 0.85rem; color: var(--color-text-secondary); border-top: 1px solid var(--color-border); padding-top: 1rem; }
+@media (max-width: 640px) {
+    .oversight-row, .oversight-answer { grid-template-columns: minmax(0, 1fr); }
+}
