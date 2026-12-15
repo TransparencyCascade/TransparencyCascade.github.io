@@ -1,0 +1,26 @@
+{{ define "main" }}
+<section>
+    <div class="container">
+        <header class="page-header">
+            <h1>{{ .Title }}</h1>
+        </header>
+        <div class="page-content">
+            {{ .Content }}
+        </div>
+        {{ if .Pages }}
+        <h2 class="oversight-list-heading">Officials</h2>
+        <ul class="oversight-list">
+            {{ range .Pages.ByTitle }}
+            <li class="oversight-list-item">
+                <a class="oversight-list-name" href="{{ .Permalink }}">{{ .Params.official | default .Title }}</a>
+                {{ with .Params.office }}<span class="oversight-list-office">{{ . }}</span>{{ end }}
+                {{ with (.Params.last_updated | default .Lastmod) }}<span class="oversight-list-date">Updated {{ time.Format "January 2, 2006" . }}</span>{{ end }}
+            </li>
+            {{ end }}
+        </ul>
+        {{ else }}
+        <p class="oversight-empty">First page coming.</p>
+        {{ end }}
+    </div>
+</section>
+{{ end }}
