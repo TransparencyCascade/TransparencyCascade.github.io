@@ -1622,3 +1622,14 @@ a:focus-visible,
     .correction-body { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
     .correction-body dd { margin-bottom: 0.6rem; }
 }
+
+/* ——— Oversight data packs (reuses the site tokens; no new fonts) ——— */
+.pack-meta { color: var(--color-text-secondary); font-size: 0.9rem; font-family: var(--font-mono); }
+.pack-draft { color: var(--color-red); }
+.pack-toc { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0 0 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--color-border); font-family: var(--font-mono); font-size: 0.85rem; }
+.pack-ask { margin: 1rem 0; }
+.pack-ask .pack-q { font-size: 1.1rem; color: var(--color-text); }
+.pack-scroll { overflow-x: auto; }
+.pack-table { font-size: 0.9rem; }
+.pack-table th, .pack-table td { vertical-align: top; }
+.oversight-pack h3 { scroll-margin-top: 1rem; }
