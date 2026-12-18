@@ -47,6 +47,15 @@
                     <p><strong>The ask to make:</strong> {{ $q.ask }}</p>
                 </div>
                 {{ end }}
+                {{ with .Params.chairs }}
+                <div class="card pack-chairs">
+                    <h3>Who chairs the committees named above</h3>
+                    <ul>
+                    {{ range . }}<li>{{ .committee }}: {{ .chair }} <span class="pack-meta">({{ .status }})</span></li>
+                    {{ end }}</ul>
+                    {{ with $.Params.chairs_note }}<p class="pack-meta">{{ . | markdownify }}</p>{{ end }}
+                </div>
+                {{ end }}
                 {{ with .Params.members_note }}<p class="pack-meta">{{ . }}</p>{{ end }}
                 <p class="pack-meta">This page does not file, send or sign anything for anyone. Call, write or meet with your own representative or senators, and quote the question and the document named.</p>
             </section>
@@ -94,6 +103,7 @@
                 <h2>Download the rows</h2>
                 <p><a href="/data/oversight/{{ .Params.slug_key }}.csv" download>{{ .Params.slug_key }}.csv</a>: one row per line above. Columns: ref, section, date, item, label, status, holder, source, url.</p>
                 {{ with .Params.not_established }}<h3>Not established</h3><p>{{ . }}</p>{{ end }}
+                {{ with .Params.missing_primary }}<h3>Rows without a linked primary</h3><p>{{ . }}</p>{{ end }}
                 <p class="pack-meta">Corrections: <a href="mailto:contact@transparencycascade.org">contact@transparencycascade.org</a> and the <a href="/corrections/">corrections log</a>.</p>
             </section>
         </div>
