@@ -6,7 +6,7 @@ slug_key: "lutnick"
 date: 2026-12-18
 as_of: "Dec. 18, 2026"
 piece_date: 2026-12-28
-draft: true
+draft: false
 description: "Howard Lutnick's dated decisions, statements set against the record, congressional letters, court and oversight findings, open questions and the documents only Congress can obtain."
 summary: "Five questions the public record raises about the Commerce Department under Howard Lutnick, in plain words, with the committee that can get each answer and what to ask for. The full record, row by row with its primary source, is below."
 asks:
@@ -56,7 +56,6 @@ chairs:
 chairs_note: "The Senate chairs are those Senate Democratic Leader Schumer announced on Dec. 16, 2026 ([release](https://www.democrats.senate.gov/newsroom/press-releases/leader-schumer-announces-committee-chairmanships-for-the-120th-congress)). The release does not name a chair for the Permanent Subcommittee on Investigations, where Sen. Blumenthal is ranking member. House chairs are expected, not confirmed, until the seat check after the Congress is seated. House Ways and Means, which co-signed a Nov. 12 preservation request, has no expected chair listed here."
 members_note: "Committee members will be listed here after the seat check once the 120th Congress is seated."
 not_established: "A Cantor tariff-refund trade that executed; Cantor's fee on the USA Rare Earth raise; the date the $192 million Cantor distribution was paid; whether the End-User Review Committee voted on Megaspeed before November 2026, and when Commerce handed the case to Justice; whether Commerce answered any listed letter other than the 2025 written questions (committee pages post letters, not answers); what the President did with the Office of Special Counsel report; who is acting inspector general at Commerce; whether his Epstein email count reconciles with the DOJ exhibits; and whether any Newmark or Cantor client sits inside a Commerce data-center action. Control of the 120th Congress and the House chairs are not confirmed."
-missing_primary: "Eleven letter rows rest on a committee ledger or a release without a linked primary document, and one question row has no single primary (see the rows marked 'none yet')."
 ---
 
 This page is the record behind The RAMM's series *Advent of the 120th Congress*. It is built from the tested record: the claims behind the series piece on Howard Lutnick were checked against the primary documents on Dec. 18, 2026, and rows that check cut or narrowed carry the narrowed wording.
