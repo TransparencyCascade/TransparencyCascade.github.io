@@ -1,0 +1,65 @@
+---
+title: "Kristi Noem: oversight data pack"
+official: "Kristi Noem"
+office: "Former Secretary of Homeland Security"
+slug_key: "noem"
+date: '2026-12-20'
+as_of: "Dec. 20, 2026"
+piece_date: '2027-01-05'
+draft: true
+description: "Kristi Noem's dated decisions as Secretary of Homeland Security, statements set against the record, congressional letters, court findings, open questions and the documents only Congress can obtain."
+summary: "Five questions the public record raises about Kristi Noem's fourteen months as Secretary of Homeland Security, in plain words, with the committee that can get each answer and what to ask for. She left the office in March 2026, so the documents are DHS's and a committee asks the department for them; her own testimony needs her consent or a subpoena. The full record, row by row with its primary source, is below."
+asks:
+- question: "Her Haiti termination notice says she reviewed conditions \"in consultation with the appropriate U.S. Government agencies.\" The record shows one exchange of emails, answered in 53 minutes, and government counsel told the court \"No other agency was consulted, agency being outside of DHS.\" What did State send DHS before each of the 13 TPS terminations she signed, and who approved each?"
+  committee: "House Judiciary (expected chair Raskin, not confirmed), Senate Judiciary (Chair Whitehouse, named Dec. 16) and, for State's role, Senate Foreign Relations (Chair Coons, named Dec. 16)."
+  ask: "Ask a member to request each USCIS decision memo's approval block, the consultation record for each country (including the redacted paragraph of the Sept. 5, 2025 request and whatever State routed \"directly with DHS FO\"), and any State country-conditions report. The Supreme Court held in June that the TPS statute bars courts from reviewing the consultation claim, and did not decide whether the Haiti email was consultation, so a committee is where the question can still be asked."
+- question: "On Mar. 3 she told senators the ad contracts \"went out to a competitive bid\" and that \"career officials\" chose the firms. The next day, sworn in the House, she called it \"a no-bid contract where two vendors were chosen\" and said \"senior officials\" did it. DHS's own justification cites urgency and limits the field to three firms. Did she approve the justification, the contracts or any of the seven orders, and in what form?"
+  committee: "House Oversight (expected chair Garcia, not confirmed), Senate Homeland Security and Governmental Affairs (Chair Hassan, named Dec. 16) and House Homeland Security (expected chair Thompson, not confirmed)."
+  ask: "Ask a member to request the unredacted justification, the approval and routing record for the awards (including any $100,000-rule sign-off), and the subcontract agreements. About $220 million is obligated on seven orders; say obligated, not spent."
+- question: "Who shaped and approved the $915 million Salus removal-support contract, why was the award date \"moved up,\" and why was a further firm added to the field? The Court of Federal Claims sets out the dates (request for proposals to seven firms on Thursday, May 15, 2025; proposals due Monday, May 19; award May 20). A Dec. 17 whistleblower disclosure makes allegations about the award; the people it accuses have answered parts of it on the record, and the New York Times \"could not independently verify many\" of them."
+  committee: "House Oversight (expected chair Garcia, not confirmed, who sent the Dec. 17 letters) and Senate Homeland Security and Governmental Affairs (Chair Hassan, named Dec. 16, one of the senators Salus's chief executive answered)."
+  ask: "Ask a member to request the administrative record the court read (now sealed), the source-selection memo and the routing record Garcia asked DHS for by Dec. 31, 2026. Some files may be withheld if DOJ is investigating."
+- question: "Who approved the $303,235,250.80 modification to the Daedalus aircraft contract, which carries an action date of Mar. 24, 2026, the day DHS says Mullin was sworn in, and was it before or after he took the oath? Garcia's letter says \"more than $300 million for five planes ... during her final hours\"; the federal record shows no time of day and no aircraft count."
+  committee: "Senate Homeland Security and Governmental Affairs (Chair Hassan, named Dec. 16) and House Oversight (expected chair Garcia, not confirmed)."
+  ask: "Ask a member to request the Daedalus contract file, the justification for modification P00004 and the approval record. Federal award records do not show who owns Daedalus; Salus's chief executive wrote in April that Daedalus, not Salus, was contracted."
+- question: "On Mar. 3 she told the Senate DHS complies with court orders. On Mar. 4, sworn in the House, she said DHS \"may have missed a deadline, but never violated a court order.\" A federal chief judge's list six days earlier counted 97 violated orders in 66 cases and 113 more in 77. Which violated court orders did DHS leadership know of when she testified?"
+  committee: "Senate Judiciary (Chair Whitehouse, named Dec. 16) and House Judiciary (expected chair Raskin, not confirmed). The Durbin-Raskin criminal referral of Mar. 16 is listed as having no DOJ response as of July 1."
+  ask: "Ask a member to request the internal notices of court-order violations and the court-compliance declarations filed in the Minnesota and New Jersey cases. Her own testimony now needs her consent or a subpoena; Garcia has asked State to make her available."
+chairs:
+- committee: "Senate Homeland Security and Governmental Affairs"
+  chair: "Maggie Hassan (D-NH)"
+  status: "Named Dec. 16, 2026"
+- committee: "Senate Judiciary"
+  chair: "Sheldon Whitehouse (D-RI)"
+  status: "Named Dec. 16, 2026"
+- committee: "Senate Foreign Relations"
+  chair: "Chris Coons (D-DE)"
+  status: "Named Dec. 16, 2026"
+- committee: "House Judiciary"
+  chair: "Jamie Raskin (D-MD)"
+  status: "Expected, not confirmed"
+- committee: "House Oversight and Government Reform"
+  chair: "Robert Garcia (D-CA)"
+  status: "Expected, not confirmed"
+- committee: "House Homeland Security"
+  chair: "Bennie Thompson (D-MS)"
+  status: "Expected, not confirmed (his Dec. 9 release says House Democrats elected him to serve again as chairman)"
+chairs_note: "The Senate chairs are those Senate Democratic Leader Schumer announced on Dec. 16, 2026 ([release](https://www.democrats.senate.gov/newsroom/press-releases/leader-schumer-announces-committee-chairmanships-for-the-120th-congress)). The release does not name a chair for the Permanent Subcommittee on Investigations, where Sen. Blumenthal is ranking member. House chairs are expected, not confirmed, until the seat check after the Congress is seated."
+members_note: "Committee members will be listed here after the seat check once the 120th Congress is seated."
+not_established: "Whether she personally approved any FEMA obligation under the Feb. 14 routing, any ad award, any warehouse purchase, the Salus award or the Daedalus modifications (no document read says so either way); whether any statement the referral disputes was knowingly false (no document read speaks to what she believed); what DHS had in hand on Jan. 7 and Jan. 24, 2026; whether her last day was Mar. 23 or Mar. 24, and whether a written resignation or removal document exists; the time of Mullin's oath, and so whether the Mar. 24 Daedalus modification came before or after it; the aircraft count per Daedalus action; who approved Daedalus modification P00004; Dkt. 98 itself and the Miot docket after remand; a printed record of the Mar. 3 Senate hearing (none on govinfo through Dec. 20); whether the Mar. 3 Senate words reach beyond what the referral quotes; whether DHS answered any letter listed here (committee pages post letters, not answers); the June 2025 seven-day direction as a document (the May 13, 2025 date rests on H.Res. 996 alone); whether H.Res. 996 had committee action; whether DOJ responded to the referral or opened a case, and any White House action on OSC's report (nothing found is not established as none); whether the en banc D.C. Circuit has decided the J.G.G. contempt inquiry, or the D.C. Circuit has decided Neguse (no decision found through Dec. 20); the HSGAC release date of the minority FEMA report; whether the $219.97 million in ad orders was fully spent (outlays reported on $64.5 million); NBC's \"$100 million ICE recruitment campaign\" against $39.97 million of ICE orders in USAspending (unreconciled); Mullin's Apr. 1 rescission memo (CBS only); and the 17-notice reconciliation beyond the Court's list. Control of the 120th Congress and the House chairs are not confirmed."
+missing_primary: "Not yet at a primary document: the question rows (8.1 to 8.24) and the documents-only-Congress rows (9.1 to 9.14) link the closest public record that shows the document exists, not the document, which sits with DHS, State, DOJ or GAO. Rows that rest on press, a vendor transcript or a party's own characterization, not a primary: 1.2 (the exit itself), 1.3 (CBS and CNN), 2A.3, 2A.6, 2B.7, 2B.9, 2B.14, 2C.4, 2C.8, 2E.1, 2E.2, 2E.4, 2E.5, 2E.6, 2F.3, 3.1 (her Mar. 3 Senate words reach us through the referral and the hearing video's auto-captions; no printed Senate record), 3.8, 3.9, 3.10, 4.18, 5.5 (the Mar. 13 order), 6.5, 8.12, 8.18, 8.22. Not tested by the challenge pass, so none of it counts as passed: Dkt. 98 itself; the Miot docket on remand; GAO B-337204 and GAO-20-134 (gao.gov returns 403 to a script); a Mar. 3 Senate transcript; the time of Mullin's oath; the FAA registry and aircraft count per action; the June 2025 seven-day direction; Mullin's Apr. 1 rescission; the 17-notice reconciliation; the D. Minn. and Neguse district dockets after Dec. 15; J.A. pages 677 and 633; and the prospectus rows in 2B, 2F, 2G and the section 10 published-wording flags beyond the brief's claims. Left out because no primary was found: the Dec. 29, 2025 ICE OPLA broadcast (a FOIA production not public), Durbin's Apr. 8 and Oct. 21, 2025 letters (known only as headings in a DOJ list), and the Aug. 2025 Peters letter to Chairman Paul. The links were not all re-opened for this build; a script check is recorded in the work log."
+---
+
+This page is the record behind The RAMM's series *Advent of the 120th Congress*. It is built from the tested record: the claims behind the series piece on Kristi Noem were checked against the primary documents by a two-agent challenge pass on Dec. 20, 2026, and rows that check narrowed carry the narrowed wording. Where the first and second reports of that pass differ, the second governs.
+
+Each row carries a label. **Record** is a primary document we read. **Reported** is press, a third-party transcript, or a party's own characterization, attributed to it. **Inference** is our reading, with what it rests on. Dates say what kind of date they are (signed, published, effective, as of). Nothing here is a verdict, and every accusation belongs to the person who made it.
+
+She is a former official. Her departure from the Department of Homeland Security was announced Mar. 5, 2026, she signed as Secretary on Mar. 21, and DHS says Mullin was sworn in Mar. 24. Since then she has worked at the State Department. The documents stayed with DHS, so a committee asks the department for them; her own testimony needs her consent or a subpoena.
+
+Whose name is on the paper decides the verb. Where she set a rule, her signature is on it: the NGO-grant hold, the $100,000 review memo, the member-visit memos and the Alien Enemies Act declaration. The TPS notices carry her typed name and first-person verbs but no signature marker. The ad justification and orders, the Salus award, the Daedalus modifications and the warehouse purchases were signed below her or the signer is not public, and no document read puts her signature on them. A system's function is not its operators' intent.
+
+Her March 3 Senate words reach us through the Durbin-Raskin referral and the hearing video's auto-captions: no printed Senate record was found. Her March 4 House words are the sworn, GPO-printed record. The anonymous whistleblower's allegations are allegations, and each is shown next to the denials made on the record. Salus's chief executive appears by role.
+
+Private people appear by docket number only, or not at all. The whistleblower, the officials who wrote the Sept. 5, 2025 Haiti emails (by role), government counsel, contracting officers, TPS holders, habeas petitioners and the two people shot in Minneapolis are not named. No defendant charged under 18 U.S.C. 111 appears.
+
+The Senate chairs are those Senate Democrats named on Dec. 16, 2026, and the page does not call them a majority. House control and chairs are expected, not confirmed. Letters from minority members could ask but not compel while Republicans chaired; "none on the page" means the senders' page does not say, not that no reply exists. In January the committees can ask for the documents themselves.
