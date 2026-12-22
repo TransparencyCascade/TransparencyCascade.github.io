@@ -1,0 +1,103 @@
+{{ define "main" }}
+{{- /* One official's page. Fields and rules: docs/oversight-pages.md. */ -}}
+{{- $labels := slice "Record" "Reported" "Inference" -}}
+{{- $brief := .Params.brief | default slice -}}
+{{- if gt (len $brief) 6 }}{{ errorf "oversight page %s: brief has %d lines, max 6" .File.Path (len $brief) }}{{ end -}}
+{{- $updated := .Params.last_updated | default .Lastmod -}}
+<article class="oversight">
+    <div class="container">
+        <header class="page-header">
+            <p class="oversight-crumb"><a href="/oversight/">Oversight</a></p>
+            <h1>{{ .Params.official | default .Title }}</h1>
+            {{ with .Params.office }}<p class="oversight-office">{{ . }}</p>{{ end }}
+            <p class="oversight-updated">Last updated {{ time.Format "January 2, 2006" $updated }}</p>
+        </header>
+
+        <div class="page-content">
+            {{ with $brief }}
+            <section class="oversight-section" id="brief">
+                <h2>Brief</h2>
+                <ul class="oversight-brief">
+                    {{ range . }}<li>{{ . | markdownify }}</li>{{ end }}
+                </ul>
+            </section>
+            {{ end }}
+
+            {{ with .Content }}<div class="oversight-body">{{ . }}</div>{{ end }}
+
+            {{ with .Params.record }}
+            <section class="oversight-section" id="record">
+                <h2>What the record shows</h2>
+                <p class="oversight-key"><span class="oversight-label oversight-label-record">Record</span> the document itself &middot; <span class="oversight-label oversight-label-reported">Reported</span> a third party says so &middot; <span class="oversight-label oversight-label-inference">Inference</span> our reading, not a finding</p>
+                <ol class="oversight-rows">
+                    {{ range . }}
+                    {{ if not (in $labels .label) }}{{ errorf "oversight page %s: label %q must be Record, Reported or Inference" $.File.Path .label }}{{ end }}
+                    <li class="oversight-row">
+                        <span class="oversight-label oversight-label-{{ lower .label }}">{{ .label }}</span>
+                        <div class="oversight-row-body">
+                            <p>{{ .claim | markdownify }}</p>
+                            <p class="oversight-source">{{ with .date }}<span class="oversight-date">{{ . }}</span> &middot; {{ end }}<a href="{{ .url }}">{{ .source }}</a></p>
+                        </div>
+                    </li>
+                    {{ end }}
+                </ol>
+            </section>
+            {{ end }}
+
+            {{ with .Params.letters }}
+            <section class="oversight-section" id="letters">
+                <h2>Letters from Congress and responses</h2>
+                <ol class="oversight-rows">
+                    {{ range . }}
+                    <li class="oversight-row">
+                        <span class="oversight-date">{{ .date }}</span>
+                        <div class="oversight-row-body">
+                            <p>{{ .from }} to {{ .to }}: {{ with .url }}<a href="{{ . }}">{{ end }}{{ .subject }}{{ if .url }}</a>{{ end }}</p>
+                            <p class="oversight-source"><strong>Response:</strong> {{ with .response_url }}<a href="{{ . }}">{{ end }}{{ .response | default "None on the public record." }}{{ if .response_url }}</a>{{ end }}</p>
+                        </div>
+                    </li>
+                    {{ end }}
+                </ol>
+            </section>
+            {{ end }}
+
+            {{ with .Params.questions }}
+            <section class="oversight-section" id="questions">
+                <h2>Open questions</h2>
+                <ol class="oversight-questions">
+                    {{ range . }}
+                    <li>
+                        <p class="oversight-q">{{ .question | markdownify }}</p>
+                        <dl class="oversight-answer">
+                            <dt>Who holds the answer</dt><dd>{{ .holder }}</dd>
+                            <dt>Document that would answer it</dt><dd>{{ .document }}</dd>
+                        </dl>
+                    </li>
+                    {{ end }}
+                </ol>
+            </section>
+            {{ end }}
+
+            {{ with .Params.not_established }}
+            <section class="oversight-section" id="not-established">
+                <h2>Not established</h2>
+                <ul class="oversight-plain">
+                    {{ range . }}<li>{{ . | markdownify }}</li>{{ end }}
+                </ul>
+            </section>
+            {{ end }}
+
+            {{ with .Params.sources }}
+            <section class="oversight-section" id="sources">
+                <h2>Sources</h2>
+                <ol class="oversight-sources">
+                    {{ range . }}<li><a href="{{ .url }}">{{ .title }}</a>{{ with .note }} &mdash; {{ . }}{{ end }}</li>{{ end }}
+                </ol>
+            </section>
+            {{ end }}
+
+            <p class="oversight-footer">Last updated {{ time.Format "January 2, 2006" $updated }}. Found an error? See <a href="/corrections/">corrections</a>.</p>
+        </div>
+    </div>
+</article>
+{{ end }}
