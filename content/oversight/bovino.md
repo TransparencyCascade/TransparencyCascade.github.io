@@ -6,7 +6,7 @@ slug_key: "bovino"
 date: 2026-12-19
 as_of: "Dec. 19, 2026"
 piece_date: 2026-12-31
-draft: false
+draft: true
 description: "Gregory Bovino's dated actions in Chicago and Minneapolis, a federal judge's findings on his testimony, his statements set against the record, congressional letters, open questions and the documents only Congress can obtain."
 summary: "Five questions the public record raises about Gregory Bovino, who holds no office, in plain words, with the committee that can get each answer and what to ask for. He is a retired private citizen, so the tools are a document request or subpoena to CBP, DHS and DOJ, and an invitation or subpoena for his own testimony. The full record, row by row with its primary source, is below."
 asks:
