@@ -1628,6 +1628,10 @@ a:focus-visible,
 .pack-draft { color: var(--color-red); }
 .pack-toc { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0 0 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--color-border); font-family: var(--font-mono); font-size: 0.85rem; }
 .pack-ask { margin: 1rem 0; }
+.pack-send ol { padding-left: 1.25rem; }
+.pack-send li { margin: 0.4rem 0; }
+.pack-copy { white-space: pre-wrap; word-wrap: break-word; font-family: inherit; font-size: 0.95rem; line-height: 1.5; padding: 1rem; border: 1px solid currentColor; border-radius: 4px; background: transparent; }
+.pack-copy-btn { font: inherit; padding: 0.4rem 0.9rem; cursor: pointer; }
 .pack-ask .pack-q { font-size: 1.1rem; color: var(--color-text); }
 .pack-scroll { overflow-x: auto; }
 .pack-table { font-size: 0.9rem; }

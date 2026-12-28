@@ -31,6 +31,7 @@
         <div class="page-content">
             <nav class="pack-toc" aria-label="On this page">
                 <a href="#press">Press your member of Congress</a>
+                {{ if .Params.send }}<a href="#send">A letter to send</a>{{ end }}
                 <a href="#record">The full record</a>
                 {{ range $sections }}{{ $k := .key }}{{ if where $rows "section" $k }}<a href="#{{ $k }}">{{ .title }}</a>{{ end }}{{ end }}
                 <a href="#download">CSV</a>
@@ -46,6 +47,34 @@
                     <p><strong>Who can get the answer:</strong> {{ $q.committee }}</p>
                     <p><strong>The ask to make:</strong> {{ $q.ask }}</p>
                 </div>
+                {{ end }}
+                {{ with .Params.send }}
+                <div class="card pack-send" id="send">
+                    <h3>Send this to your own senators and representative</h3>
+                    {{ with .intro }}<p>{{ . }}</p>{{ end }}
+                    {{ with .steps }}<ol>{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ol>{{ end }}
+                    {{ with .letter }}
+                    <h4>A letter you can copy</h4>
+                    <pre class="pack-copy" id="pack-letter">{{ . }}</pre>
+                    <p><button type="button" class="pack-copy-btn" data-copy="pack-letter">Copy the letter</button></p>
+                    {{ end }}
+                    {{ with .call }}
+                    <h4>If you call instead</h4>
+                    <pre class="pack-copy" id="pack-call">{{ . }}</pre>
+                    <p><button type="button" class="pack-copy-btn" data-copy="pack-call">Copy the call script</button></p>
+                    {{ end }}
+                </div>
+                <script>
+                document.querySelectorAll('.pack-copy-btn').forEach(function (b) {
+                    b.addEventListener('click', function () {
+                        var t = document.getElementById(b.dataset.copy).textContent;
+                        navigator.clipboard.writeText(t).then(function () {
+                            var old = b.textContent; b.textContent = 'Copied';
+                            setTimeout(function () { b.textContent = old; }, 2000);
+                        });
+                    });
+                });
+                </script>
                 {{ end }}
                 {{ with .Params.chairs }}
                 <div class="card pack-chairs">
