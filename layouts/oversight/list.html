@@ -1,0 +1,24 @@
+{{ define "main" }}
+<section>
+    <div class="container">
+        <header class="page-header">
+            <h1>{{ .Title }}</h1>
+        </header>
+        <div class="page-content">
+            {{ .Content }}
+            {{ $packs := .Pages.ByParam "piece_date" }}
+            {{ if $packs }}
+            <h2>Data packs</h2>
+            <ul class="page-list">
+                {{ range $packs }}
+                <li><a href="{{ .Permalink }}">{{ .Params.official }}, {{ .Params.office }}</a>
+                    <span class="pack-meta">RAMM piece {{ with .Params.piece_date }}{{ . | time.Format "Jan 2, 2006" }}{{ end }} &middot; record as of {{ .Params.as_of }}</span></li>
+                {{ end }}
+            </ul>
+            {{ else }}
+            <p class="pack-meta">The first data packs go live before the first piece of the series publishes.</p>
+            {{ end }}
+        </div>
+    </div>
+</section>
+{{ end }}
