@@ -6,7 +6,7 @@ slug_key: "bondi"
 date: 2026-12-19
 as_of: "Dec. 18, 2026"
 piece_date: 2026-12-29
-draft: true
+draft: false
 description: "Pam Bondi's dated decisions as Attorney General, statements set against the record, congressional letters, court findings, open questions and the documents only Congress can obtain."
 summary: "Five questions the public record raises about the Justice Department under Pam Bondi, in plain words, with the committee that can get each answer and what to ask for. She is out of office, so the tools are a subpoena for her testimony and for the Department's records. The full record, row by row with its primary source, is below."
 asks:
